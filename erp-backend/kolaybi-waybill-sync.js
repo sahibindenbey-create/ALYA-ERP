@@ -92,6 +92,24 @@ function itemName(i) {
     || text(pick(i,['product_name','name','description','title'])) || 'KolayBi Ürün';
 }
 
+const waybillSchemaCache = new WeakMap();
+async function hasWaybillExternalId(pool) {
+  if (waybillSchemaCache.has(pool)) return waybillSchemaCache.get(pool);
+  try {
+    const r = await pool.request().query(`SELECT COL_LENGTH(N'dbo.Irsaliyeler',N'KolaybiExternalId') AS ColLen`);
+    const exists = r.recordset?.[0]?.ColLen != null;
+    waybillSchemaCache.set(pool, exists);
+    return exists;
+  } catch (_) {
+    return false; // geçici hata: önbelleğe yazma
+  }
+}
+
+/*
+ * Idempotency anahtarı KolayBi belge kimliğidir (Irsaliyeler.KolaybiExternalId, migration 050).
+ * Kimliksiz eski kayıtlar numarayla bulunur ve ilk eşleşmede kimlikle işaretlenir.
+ * İrsaliye + satırlar tek transaction'da yazılır. Kolon yoksa önceki (numara) davranışına düşer.
+ */
 async function upsertWaybill(pool,sql,companyId,type,row) {
   const externalId=text(pick(row,['commercial_doc_id','id','document_id','waybill_id','uuid']));
   const documentCode=code(row);
@@ -102,36 +120,50 @@ async function upsertWaybill(pool,sql,companyId,type,row) {
   const list=items(row);
   const totalBlock=row?.total || {};
   const total=num(pick(totalBlock,['grand_total','total_amount','amount'],pick(row,['grand_total','total','total_amount','amount'],0)));
+  const note=text(pick(row?.header||{},['description','note','notes']) || pick(row,['description','note','notes']));
+  const useExternal=await hasWaybillExternalId(pool);
+  const tx=new sql.Transaction(pool);
+  await tx.begin();
+  try {
+    const req=()=>new sql.Request(tx);
+    let existingId=null;
+    if(useExternal) {
+      const byExternal=await req().input('CompanyId',sql.Int,companyId).input('ExternalId',sql.NVarChar(255),externalId)
+        .query(`SELECT TOP 1 IrsaliyeId FROM dbo.Irsaliyeler WITH (UPDLOCK,HOLDLOCK) WHERE CompanyId=@CompanyId AND KolaybiExternalId=@ExternalId`);
+      existingId=byExternal.recordset[0]?.IrsaliyeId ?? null;
+    }
+    if(existingId===null) {
+      const byCode=await req().input('CompanyId',sql.Int,companyId).input('IrsaliyeKodu',sql.NVarChar,documentCode)
+        .query(`SELECT TOP 1 IrsaliyeId FROM dbo.Irsaliyeler WITH (UPDLOCK,HOLDLOCK) WHERE CompanyId=@CompanyId AND IrsaliyeKodu=@IrsaliyeKodu${useExternal?' AND KolaybiExternalId IS NULL':''} ORDER BY IrsaliyeId DESC`);
+      existingId=byCode.recordset[0]?.IrsaliyeId ?? null;
+    }
+    const bind=(r)=>{ r.input('IrsaliyeKodu',sql.NVarChar,documentCode).input('Yon',sql.NVarChar,yon).input('IrsaliyeTarihi',sql.DateTime2,date(row)).input('CariKodu',sql.NVarChar,car.code).input('CariAdi',sql.NVarChar,car.name||car.code||'KolayBi Cari').input('Notlar',sql.NVarChar,note).input('ToplamTutar',sql.Decimal(18,2),total); if(useExternal) r.input('ExternalId',sql.NVarChar(255),externalId); return r; };
+    let id;
+    if(existingId!==null) {
+      id=existingId;
+      await bind(req().input('IrsaliyeId',sql.Int,id))
+        .query(`UPDATE dbo.Irsaliyeler SET IrsaliyeKodu=@IrsaliyeKodu,${useExternal?'KolaybiExternalId=@ExternalId,':''}Yon=@Yon,IrsaliyeTarihi=@IrsaliyeTarihi,CariKodu=@CariKodu,CariAdi=@CariAdi,Notlar=@Notlar,ToplamTutar=@ToplamTutar,UpdatedAt=SYSDATETIME() WHERE IrsaliyeId=@IrsaliyeId`);
+      await req().input('IrsaliyeId',sql.Int,id).query('DELETE FROM dbo.IrsaliyeDetay WHERE IrsaliyeId=@IrsaliyeId');
+    } else {
+      const r=await bind(req().input('CompanyId',sql.Int,companyId))
+        .query(`INSERT INTO dbo.Irsaliyeler (CompanyId,IrsaliyeKodu,${useExternal?'KolaybiExternalId,':''}Yon,IrsaliyeTarihi,CariKodu,CariAdi,Notlar,ToplamTutar,IsActive,CreatedAt,UpdatedAt) OUTPUT INSERTED.IrsaliyeId VALUES (@CompanyId,@IrsaliyeKodu,${useExternal?'@ExternalId,':''}@Yon,@IrsaliyeTarihi,@CariKodu,@CariAdi,@Notlar,@ToplamTutar,1,SYSDATETIME(),SYSDATETIME())`);
+      id=r.recordset[0].IrsaliyeId;
+    }
 
-  const existing=await pool.request().input('CompanyId',sql.Int,companyId).input('IrsaliyeKodu',sql.NVarChar,documentCode)
-    .query(`SELECT TOP 1 IrsaliyeId FROM dbo.Irsaliyeler WHERE CompanyId=@CompanyId AND IrsaliyeKodu=@IrsaliyeKodu ORDER BY IrsaliyeId DESC`);
-  let id;
-  if(existing.recordset.length){
-    id=existing.recordset[0].IrsaliyeId;
-    await pool.request().input('IrsaliyeId',sql.Int,id).input('Yon',sql.NVarChar,yon).input('IrsaliyeTarihi',sql.DateTime2,date(row))
-      .input('CariKodu',sql.NVarChar,car.code).input('CariAdi',sql.NVarChar,car.name||car.code||'KolayBi Cari')
-      .input('Notlar',sql.NVarChar,text(pick(row?.header||{},['description','note','notes']) || pick(row,['description','note','notes'])))
-      .input('ToplamTutar',sql.Decimal(18,2),total)
-      .query(`UPDATE dbo.Irsaliyeler SET Yon=@Yon,IrsaliyeTarihi=@IrsaliyeTarihi,CariKodu=@CariKodu,CariAdi=@CariAdi,Notlar=@Notlar,ToplamTutar=@ToplamTutar,UpdatedAt=SYSDATETIME() WHERE IrsaliyeId=@IrsaliyeId`);
-    await pool.request().input('IrsaliyeId',sql.Int,id).query('DELETE FROM dbo.IrsaliyeDetay WHERE IrsaliyeId=@IrsaliyeId');
-  } else {
-    const r=await pool.request().input('CompanyId',sql.Int,companyId).input('IrsaliyeKodu',sql.NVarChar,documentCode).input('Yon',sql.NVarChar,yon)
-      .input('IrsaliyeTarihi',sql.DateTime2,date(row)).input('CariKodu',sql.NVarChar,car.code).input('CariAdi',sql.NVarChar,car.name||car.code||'KolayBi Cari')
-      .input('Notlar',sql.NVarChar,text(pick(row?.header||{},['description','note','notes']) || pick(row,['description','note','notes'])))
-      .input('ToplamTutar',sql.Decimal(18,2),total)
-      .query(`INSERT INTO dbo.Irsaliyeler (CompanyId,IrsaliyeKodu,Yon,IrsaliyeTarihi,CariKodu,CariAdi,Notlar,ToplamTutar,IsActive,CreatedAt,UpdatedAt) OUTPUT INSERTED.IrsaliyeId VALUES (@CompanyId,@IrsaliyeKodu,@Yon,@IrsaliyeTarihi,@CariKodu,@CariAdi,@Notlar,@ToplamTutar,1,SYSDATETIME(),SYSDATETIME())`);
-    id=r.recordset[0].IrsaliyeId;
+    for(const i of list){
+      const qty=num(pick(i,['quantity','qty','amount','count'],1));
+      const price=num(pick(i,['unit_price','price','unit_amount'],0));
+      const line=num(pick(i,['grand_total','total','line_total','amount'],qty*price));
+      await req().input('CompanyId',sql.Int,companyId).input('IrsaliyeId',sql.Int,id).input('UrunKodu',sql.NVarChar,itemCode(i)).input('UrunAdi',sql.NVarChar,itemName(i))
+        .input('Miktar',sql.Decimal(18,2),qty).input('Birim',sql.NVarChar,text(pick(i,['unit','unit_name','uom'],'Adet'))||'Adet').input('BirimFiyat',sql.Decimal(18,2),price).input('SatirToplam',sql.Decimal(18,2),line)
+        .query(`INSERT INTO dbo.IrsaliyeDetay (CompanyId,IrsaliyeId,UrunKodu,UrunAdi,Miktar,Birim,BirimFiyat,SatirToplam,CreatedAt) VALUES (@CompanyId,@IrsaliyeId,@UrunKodu,@UrunAdi,@Miktar,@Birim,@BirimFiyat,@SatirToplam,SYSDATETIME())`);
+    }
+    await tx.commit();
+    return {created:existingId===null?1:0,updated:existingId===null?0:1,skipped:0};
+  } catch(err) {
+    try { await tx.rollback(); } catch(_) {}
+    throw err;
   }
-
-  for(const i of list){
-    const qty=num(pick(i,['quantity','qty','amount','count'],1));
-    const price=num(pick(i,['unit_price','price','unit_amount'],0));
-    const line=num(pick(i,['grand_total','total','line_total','amount'],qty*price));
-    await pool.request().input('CompanyId',sql.Int,companyId).input('IrsaliyeId',sql.Int,id).input('UrunKodu',sql.NVarChar,itemCode(i)).input('UrunAdi',sql.NVarChar,itemName(i))
-      .input('Miktar',sql.Decimal(18,2),qty).input('Birim',sql.NVarChar,text(pick(i,['unit','unit_name','uom'],'Adet'))||'Adet').input('BirimFiyat',sql.Decimal(18,2),price).input('SatirToplam',sql.Decimal(18,2),line)
-      .query(`INSERT INTO dbo.IrsaliyeDetay (CompanyId,IrsaliyeId,UrunKodu,UrunAdi,Miktar,Birim,BirimFiyat,SatirToplam,CreatedAt) VALUES (@CompanyId,@IrsaliyeId,@UrunKodu,@UrunAdi,@Miktar,@Birim,@BirimFiyat,@SatirToplam,SYSDATETIME())`);
-  }
-  return {created:existing.recordset.length?0:1,updated:existing.recordset.length?1:0,skipped:0};
 }
 
 async function syncWaybills({poolPromise,sql,companyId}) {
@@ -223,4 +255,4 @@ function install({app,poolPromise,sql}){
     }
   });
 }
-module.exports={install,syncWaybills,diagnoseWaybills};
+module.exports={install,syncWaybills,diagnoseWaybills,upsertWaybill};
