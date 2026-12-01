@@ -1,6 +1,7 @@
 require('dotenv').config();
 
 const express = require('express');
+const { hasIadeColumn, signedTotal } = require('./invoice-sign');
 const cors = require('cors');
 const crypto = require('crypto');
 const multer = require('multer');
@@ -975,9 +976,10 @@ app.post('/api/teklifler/:id/siparise-donustur', async (req, res) => {
 app.get('/api/raporlar/vadesi-gecmis', async (req, res) => {
   try {
     const pool = await poolPromise;
+    const useIade = await hasIadeColumn(pool);
     const result = await pool.request().query(`
       SELECT
-        FaturaId, FaturaKodu, Yon, CariKodu, CariAdi, FaturaTarihi, VadeTarihi, GenelToplam, Durum,
+        FaturaId, FaturaKodu, Yon, CariKodu, CariAdi, FaturaTarihi, VadeTarihi, ${signedTotal(useIade)} AS GenelToplam, Durum,
         DATEDIFF(DAY, VadeTarihi, GETDATE()) AS GecikmeGunSayisi
       FROM Faturalar
       WHERE IsActive = 1 AND Durum IN (N'Bekliyor', N'Gecikti') AND VadeTarihi IS NOT NULL
@@ -1007,9 +1009,10 @@ app.get('/api/raporlar/vadesi-gecmis', async (req, res) => {
 app.get('/api/raporlar/yaslandirma', async (req, res) => {
   try {
     const pool = await poolPromise;
+    const useIade = await hasIadeColumn(pool);
     const result = await pool.request().query(`
       SELECT
-        FaturaId, FaturaKodu, Yon, CariKodu, CariAdi, FaturaTarihi, VadeTarihi, GenelToplam,
+        FaturaId, FaturaKodu, Yon, CariKodu, CariAdi, FaturaTarihi, VadeTarihi, ${signedTotal(useIade)} AS GenelToplam,
         DATEDIFF(DAY, VadeTarihi, GETDATE()) AS GecikmeGunSayisi
       FROM Faturalar
       WHERE IsActive = 1 AND Durum IN (N'Bekliyor', N'Gecikti') AND VadeTarihi IS NOT NULL
@@ -3249,8 +3252,9 @@ app.get('/api/bildirimler', async (req, res) => {
       ORDER BY (StokMiktari - KritikStokSeviyesi) ASC
     `);
 
+    const useIadeDash = await hasIadeColumn(pool);
     const vadesiGecmis = await pool.request().query(`
-      SELECT FaturaId, FaturaKodu, Yon, CariAdi, VadeTarihi, GenelToplam,
+      SELECT FaturaId, FaturaKodu, Yon, CariAdi, VadeTarihi, ${signedTotal(useIadeDash)} AS GenelToplam,
         DATEDIFF(DAY, VadeTarihi, GETDATE()) AS GecikmeGunSayisi
       FROM Faturalar
       WHERE IsActive = 1 AND Durum IN (N'Bekliyor', N'Gecikti') AND VadeTarihi IS NOT NULL AND VadeTarihi < GETDATE()
@@ -3283,10 +3287,11 @@ app.get('/api/bildirimler', async (req, res) => {
 app.get('/api/raporlar/aylik-trend', async (req, res) => {
   try {
     const pool = await poolPromise;
+    const useIade = await hasIadeColumn(pool);
     const result = await pool.request().query(`
       SELECT
         YEAR(FaturaTarihi) AS Yil, MONTH(FaturaTarihi) AS Ay, Yon,
-        SUM(GenelToplam) AS Toplam
+        SUM(${signedTotal(useIade)}) AS Toplam
       FROM Faturalar
       WHERE IsActive = 1 AND FaturaTarihi >= DATEADD(MONTH, -6, GETDATE())
       GROUP BY YEAR(FaturaTarihi), MONTH(FaturaTarihi), Yon
