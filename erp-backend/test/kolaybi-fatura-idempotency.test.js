@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { upsertInvoice } = require('../kolaybi-fatura-sync');
 
 /* Bellek içi sahte mssql: yalnız upsertInvoice'ın kullandığı sorguları taklit eder. */
-function makeFake({ withExternalColumn = true, faturalar = [], failOnDetail = false } = {}) {
+function makeFake({ withExternalColumn = true, withIadeColumn = true, faturalar = [], failOnDetail = false } = {}) {
   const db = { faturalar: faturalar.map((x) => ({ ...x })), detay: [], nextId: 100, commits: 0, rollbacks: 0 };
   const snapshot = () => JSON.parse(JSON.stringify({ f: db.faturalar, d: db.detay }));
   let saved = null;
@@ -13,7 +13,7 @@ function makeFake({ withExternalColumn = true, faturalar = [], failOnDetail = fa
     input(name, _type, value) { this.p[name] = value; return this; }
     async query(q) {
       const p = this.p;
-      if (/COL_LENGTH/.test(q)) return { recordset: [{ ColLen: withExternalColumn ? 510 : null }] };
+      if (/COL_LENGTH/.test(q)) return { recordset: [{ ExtLen: withExternalColumn ? 510 : null, IadeLen: withIadeColumn ? 1 : null }] };
       if (/^\s*SELECT TOP 1 FaturaId/.test(q)) {
         let list = db.faturalar.filter((f) => f.CompanyId === p.CompanyId);
         if (/KolaybiExternalId=@ExternalId/.test(q)) list = list.filter((f) => f.KolaybiExternalId === p.ExternalId);
@@ -28,6 +28,7 @@ function makeFake({ withExternalColumn = true, faturalar = [], failOnDetail = fa
         const f = db.faturalar.find((x) => x.FaturaId === p.FaturaId);
         Object.assign(f, { FaturaKodu: p.FaturaKodu, GenelToplam: p.GenelToplam, Yon: p.Yon });
         if (/KolaybiExternalId=@ExternalId/.test(q)) f.KolaybiExternalId = p.ExternalId;
+        if (/IadeMi=@IadeMi/.test(q)) f.IadeMi = p.IadeMi;
         return { recordset: [] };
       }
       if (/DELETE FROM dbo\.FaturaDetay/.test(q)) {
@@ -37,6 +38,7 @@ function makeFake({ withExternalColumn = true, faturalar = [], failOnDetail = fa
       if (/INSERT INTO dbo\.Faturalar/.test(q)) {
         const row = { FaturaId: db.nextId++, CompanyId: p.CompanyId, FaturaKodu: p.FaturaKodu, GenelToplam: p.GenelToplam, Yon: p.Yon };
         if (/KolaybiExternalId/.test(q)) row.KolaybiExternalId = p.ExternalId;
+        if (/IadeMi/.test(q)) row.IadeMi = p.IadeMi;
         db.faturalar.push(row);
         return { recordset: [{ FaturaId: row.FaturaId }] };
       }
@@ -59,7 +61,7 @@ function makeFake({ withExternalColumn = true, faturalar = [], failOnDetail = fa
   }
 
   const fn = () => ({});
-  const sql = { Int: fn, DateTime2: fn, NVarChar: Object.assign(() => ({}), {}), Decimal: () => ({}), Request, Transaction };
+  const sql = { Int: fn, Bit: fn, DateTime2: fn, NVarChar: Object.assign(() => ({}), {}), Decimal: () => ({}), Request, Transaction };
   const pool = { request: () => new Request() };
   return { db, sql, pool };
 }
@@ -139,4 +141,32 @@ test('kimliği veya numarası olmayan belge atlanır', async () => {
   assert.equal(r.skipped, 1);
   assert.equal(db.faturalar.length, 0);
   assert.equal(db.commits, 0);
+});
+
+test('iade faturası IadeMi=1 ile işaretlenir, normal fatura 0 kalır', async () => {
+  const { db, sql, pool } = makeFake();
+  await upsertInvoice(pool, sql, 2, 'sale_invoice', row({ id: 'n1', document_number: 'N1' }));
+  await upsertInvoice(pool, sql, 2, 'sale_return_invoice', row({ id: 'r1', document_number: 'R1', type: 'sale_return_invoice' }));
+  await upsertInvoice(pool, sql, 2, 'purchase_return_invoice', row({ id: 'r2', document_number: 'R2', type: 'purchase_return_invoice' }));
+  const by = (k) => db.faturalar.find((f) => f.FaturaKodu === k);
+  assert.equal(by('N1').IadeMi, 0);
+  assert.equal(by('R1').IadeMi, 1);
+  assert.equal(by('R1').Yon, 'Satış');
+  assert.equal(by('R2').IadeMi, 1);
+  assert.equal(by('R2').Yon, 'Alış');
+});
+
+test('daha önce iade olarak sızmış kayıt bir sonraki senkronda IadeMi ile düzelir', async () => {
+  const mevcut = [{ FaturaId: 7, CompanyId: 2, FaturaKodu: 'R1', KolaybiExternalId: 'r1', IadeMi: 0 }];
+  const { db, sql, pool } = makeFake({ faturalar: mevcut });
+  await upsertInvoice(pool, sql, 2, 'sale_return_invoice', row({ id: 'r1', document_number: 'R1', type: 'sale_return_invoice' }));
+  assert.equal(db.faturalar.length, 1);
+  assert.equal(db.faturalar[0].IadeMi, 1);
+});
+
+test('IadeMi kolonu olmayan veritabanında hata vermeden çalışır', async () => {
+  const { db, sql, pool } = makeFake({ withIadeColumn: false });
+  await upsertInvoice(pool, sql, 2, 'sale_return_invoice', row({ type: 'sale_return_invoice' }));
+  assert.equal(db.faturalar.length, 1);
+  assert.equal(db.faturalar[0].IadeMi, undefined);
 });

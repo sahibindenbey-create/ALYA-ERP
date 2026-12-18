@@ -51,18 +51,20 @@ async function getToken(pool,sql,companyId) {
 }
 async function apiJson(api,path,params={}) { const url=new URL(`${api.baseUrl}${path}`); for(const [key,value] of Object.entries(params)) if(value!==undefined&&value!==null&&value!=='') url.searchParams.set(key,value); const response=await fetch(url.toString(),{headers:{Authorization:`Bearer ${api.token}`,Channel:api.channel,Accept:'application/json'}}); if(!response.ok){const body=await response.text().catch(()=> ''); throw new Error(`KolayBi API HTTP ${response.status}: ${body}`);} return response.json(); }
 
-const externalColumnCache = new WeakMap();
-async function hasExternalIdColumn(pool) {
-  if (externalColumnCache.has(pool)) return externalColumnCache.get(pool);
+const schemaCache = new WeakMap();
+async function invoiceSchema(pool) {
+  if (schemaCache.has(pool)) return schemaCache.get(pool);
   try {
-    const r = await pool.request().query(`SELECT COL_LENGTH(N'dbo.Faturalar',N'KolaybiExternalId') AS ColLen`);
-    const exists = r.recordset?.[0]?.ColLen != null;
-    externalColumnCache.set(pool, exists);
-    return exists;
+    const r = await pool.request().query(`SELECT COL_LENGTH(N'dbo.Faturalar',N'KolaybiExternalId') AS ExtLen, COL_LENGTH(N'dbo.Faturalar',N'IadeMi') AS IadeLen`);
+    const row = r.recordset?.[0] || {};
+    const schema = { external: row.ExtLen != null, iade: row.IadeLen != null };
+    schemaCache.set(pool, schema);
+    return schema;
   } catch (_) {
-    return false; // geçici hata: önbelleğe yazma, bir sonraki belgede tekrar dene
+    return { external: false, iade: false }; // geçici hata: önbelleğe yazma, bir sonraki belgede tekrar dene
   }
 }
+function isReturn(type,row) { const raw = String(pick(row,['type','invoice_type'],type) || '').toLowerCase(); return raw.includes('return') || raw.includes('iade'); }
 
 /*
  * Idempotency anahtarı KolayBi belge kimliğidir (Faturalar.KolaybiExternalId, 038 migration'ı).
@@ -77,7 +79,7 @@ async function upsertInvoice(pool,sql,companyId,type,row) {
   const kdvToplam=number(pick(row,['vat_total','tax_total','kdv_total','tax_amount'],invoiceItems.reduce((sum,item)=>sum+itemTotals(item,row).vatAmount,0)));
   const genelToplam=number(pick(row,['grand_total','total','total_amount','amount'],araToplam+kdvToplam));
   const faturaDurumu=status(row); const vade=dueDate(row);
-  const useExternal=await hasExternalIdColumn(pool);
+  const schema=await invoiceSchema(pool); const useExternal=schema.external; const useIade=schema.iade; const iade=isReturn(type,row)?1:0;
   const tx=new sql.Transaction(pool);
   await tx.begin();
   try {
@@ -94,17 +96,18 @@ async function upsertInvoice(pool,sql,companyId,type,row) {
       existingId=byCode.recordset[0]?.FaturaId ?? null;
     }
     const bind=(r)=>r.input('Yon',sql.NVarChar,yon).input('FaturaTarihi',sql.DateTime2,invoiceDate(row)).input('VadeTarihi',sql.DateTime2,vade).input('CariKodu',sql.NVarChar,car.code).input('CariAdi',sql.NVarChar,car.name||car.code||'KolayBi Cari').input('OdemeSekli',sql.NVarChar,text(pick(row,['payment_method','payment_type','payment_method_name']))).input('AraToplam',sql.Decimal(18,2),araToplam).input('KdvToplam',sql.Decimal(18,2),kdvToplam).input('GenelToplam',sql.Decimal(18,2),genelToplam).input('Durum',sql.NVarChar,faturaDurumu);
+    const bindAll=(r)=>{ bind(r); if(useIade) r.input('IadeMi',sql.Bit,iade); return r; };
     let faturaIdValue;
     if(existingId!==null) {
       faturaIdValue=existingId;
-      const r=bind(req().input('FaturaId',sql.Int,faturaIdValue).input('FaturaKodu',sql.NVarChar,code));
+      const r=bindAll(req().input('FaturaId',sql.Int,faturaIdValue).input('FaturaKodu',sql.NVarChar,code));
       if(useExternal) r.input('ExternalId',sql.NVarChar(255),externalId);
-      await r.query(`UPDATE dbo.Faturalar SET FaturaKodu=@FaturaKodu,${useExternal?'KolaybiExternalId=@ExternalId,':''}Yon=@Yon,FaturaTarihi=@FaturaTarihi,VadeTarihi=@VadeTarihi,CariKodu=@CariKodu,CariAdi=@CariAdi,OdemeSekli=@OdemeSekli,AraToplam=@AraToplam,KdvToplam=@KdvToplam,GenelToplam=@GenelToplam,Durum=@Durum,UpdatedAt=SYSDATETIME() WHERE FaturaId=@FaturaId`);
+      await r.query(`UPDATE dbo.Faturalar SET FaturaKodu=@FaturaKodu,${useExternal?'KolaybiExternalId=@ExternalId,':''}Yon=@Yon,FaturaTarihi=@FaturaTarihi,VadeTarihi=@VadeTarihi,CariKodu=@CariKodu,CariAdi=@CariAdi,OdemeSekli=@OdemeSekli,AraToplam=@AraToplam,KdvToplam=@KdvToplam,GenelToplam=@GenelToplam,Durum=@Durum,${useIade?'IadeMi=@IadeMi,':''}UpdatedAt=SYSDATETIME() WHERE FaturaId=@FaturaId`);
       await req().input('FaturaId',sql.Int,faturaIdValue).query('DELETE FROM dbo.FaturaDetay WHERE FaturaId=@FaturaId');
     } else {
-      const r=bind(req().input('CompanyId',sql.Int,companyId).input('FaturaKodu',sql.NVarChar,code));
+      const r=bindAll(req().input('CompanyId',sql.Int,companyId).input('FaturaKodu',sql.NVarChar,code));
       if(useExternal) r.input('ExternalId',sql.NVarChar(255),externalId);
-      const result=await r.query(`INSERT INTO dbo.Faturalar (CompanyId,FaturaKodu,${useExternal?'KolaybiExternalId,':''}Yon,FaturaTarihi,VadeTarihi,CariKodu,CariAdi,OdemeSekli,AraToplam,KdvToplam,GenelToplam,Durum,IsActive,CreatedAt) OUTPUT INSERTED.FaturaId VALUES (@CompanyId,@FaturaKodu,${useExternal?'@ExternalId,':''}@Yon,@FaturaTarihi,@VadeTarihi,@CariKodu,@CariAdi,@OdemeSekli,@AraToplam,@KdvToplam,@GenelToplam,@Durum,1,SYSDATETIME())`);
+      const result=await r.query(`INSERT INTO dbo.Faturalar (CompanyId,FaturaKodu,${useExternal?'KolaybiExternalId,':''}Yon,FaturaTarihi,VadeTarihi,CariKodu,CariAdi,OdemeSekli,AraToplam,KdvToplam,GenelToplam,Durum,${useIade?'IadeMi,':''}IsActive,CreatedAt) OUTPUT INSERTED.FaturaId VALUES (@CompanyId,@FaturaKodu,${useExternal?'@ExternalId,':''}@Yon,@FaturaTarihi,@VadeTarihi,@CariKodu,@CariAdi,@OdemeSekli,@AraToplam,@KdvToplam,@GenelToplam,@Durum,${useIade?'@IadeMi,':''}1,SYSDATETIME())`);
       faturaIdValue=result.recordset[0].FaturaId;
     }
     for(const item of invoiceItems){
