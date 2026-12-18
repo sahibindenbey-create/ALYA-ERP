@@ -1,0 +1,1980 @@
+{
+ "surum": 1,
+ "kaynak": "E-TİCARET_FİYAT_ÇALIŞMASI_DÜZELTİLMİŞ.xlsx",
+ "kanallar": [
+  {
+   "kanalKodu": "TRENDYOL",
+   "kanalAdi": "Trendyol",
+   "komisyonTabani": "KDV_HARIC",
+   "stopajOrani": 1,
+   "iadeOrani": 7,
+   "hizmetKdvOrani": 20,
+   "platformUcreti": 10.99,
+   "platformUcretiKdvDahil": false,
+   "giderKdvIndirilebilir": false,
+   "kargoFirmasi": "PTT",
+   "ekKesintiler": [],
+   "notlar": "Kargo olarak PTT kullanılıyor; TEX alternatif."
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "kanalAdi": "Hepsiburada",
+   "komisyonTabani": "KDV_DAHIL",
+   "stopajOrani": 1,
+   "iadeOrani": 7,
+   "hizmetKdvOrani": 20,
+   "platformUcreti": null,
+   "platformUcretiKdvDahil": false,
+   "giderKdvIndirilebilir": false,
+   "kargoFirmasi": "HEPSİJET",
+   "ekKesintiler": [
+    {
+     "ad": "Tahsilat yönetim bedeli",
+     "oran": 0.8
+    }
+   ],
+   "notlar": "Komisyon KDV dahil fiyat x oran, üzerine KDV (kullanıcı onayı). Tahsilat yönetim bedelinin KDV durumu netleşmedi (çalışmadaki gibi üzerine KDV ekleniyor)."
+  },
+  {
+   "kanalKodu": "N11",
+   "kanalAdi": "N11",
+   "komisyonTabani": null,
+   "stopajOrani": 1,
+   "iadeOrani": 7,
+   "hizmetKdvOrani": 20,
+   "platformUcreti": null,
+   "platformUcretiKdvDahil": false,
+   "giderKdvIndirilebilir": false,
+   "kargoFirmasi": "PTT",
+   "ekKesintiler": [
+    {
+     "ad": "Pazarlama hizmet bedeli",
+     "oran": 1.0
+    },
+    {
+     "ad": "Pazaryeri hizmet bedeli",
+     "oran": 0.67
+    }
+   ],
+   "notlar": "Komisyon tabanı belirsiz: 2. satır KDV hariç, 3-21. satırlar KDV dahil formülle hesaplanmış; N11 faturasına göre netleşince ayarlanmalı."
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "kanalAdi": "Pazarama",
+   "komisyonTabani": "KDV_HARIC",
+   "stopajOrani": 1,
+   "iadeOrani": 7,
+   "hizmetKdvOrani": 20,
+   "platformUcreti": 10.9,
+   "platformUcretiKdvDahil": false,
+   "giderKdvIndirilebilir": false,
+   "kargoFirmasi": "PTT",
+   "ekKesintiler": [],
+   "notlar": "Platform ücreti olarak ertesi gün kargo (10,90) kullanılıyor; aynı gün kargo 6,90."
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "kanalAdi": "Çiçeksepeti",
+   "komisyonTabani": "KDV_HARIC",
+   "stopajOrani": 1,
+   "iadeOrani": 7,
+   "hizmetKdvOrani": 20,
+   "platformUcreti": 9.08,
+   "platformUcretiKdvDahil": false,
+   "giderKdvIndirilebilir": false,
+   "kargoFirmasi": "SÜRAT",
+   "ekKesintiler": [],
+   "notlar": null
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "kanalAdi": "İdefix",
+   "komisyonTabani": "KDV_HARIC",
+   "stopajOrani": 1,
+   "iadeOrani": 7,
+   "hizmetKdvOrani": 20,
+   "platformUcreti": 9.9,
+   "platformUcretiKdvDahil": false,
+   "giderKdvIndirilebilir": false,
+   "kargoFirmasi": "HEPSİJET",
+   "ekKesintiler": [],
+   "notlar": null
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "kanalAdi": "Amazon",
+   "komisyonTabani": "KDV_HARIC",
+   "stopajOrani": 1,
+   "iadeOrani": 7,
+   "hizmetKdvOrani": 20,
+   "platformUcreti": 28.22,
+   "platformUcretiKdvDahil": false,
+   "giderKdvIndirilebilir": false,
+   "kargoFirmasi": "AMAZON KOLAY GÖNDERİ",
+   "ekKesintiler": [],
+   "notlar": "%1 komisyon 3 ay süreli (kullanıcı bilgisi); süre bitince güncellenmeli."
+  }
+ ],
+ "urunler": [
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHBRD1301",
+   "urunAdi": "PROBOARD",
+   "desi": 17.03270833333333,
+   "listeFiyatiKdvDahil": 3149.0,
+   "satisFiyatiKdvDahil": 5999.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 232.02,
+    "TEX": 224.32
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHBRD1303",
+   "urunAdi": "BOARD COVER",
+   "desi": 1.0,
+   "listeFiyatiKdvDahil": 360.0,
+   "satisFiyatiKdvDahil": 999.99,
+   "kdvOrani": 10.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 81.95,
+    "TEX": 81.95
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1401",
+   "urunAdi": "WING",
+   "desi": 16.0,
+   "listeFiyatiKdvDahil": 1599.0,
+   "satisFiyatiKdvDahil": 3099.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 223.04,
+    "TEX": 206.03
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1402",
+   "urunAdi": "BUTTERFLY",
+   "desi": 12.444,
+   "listeFiyatiKdvDahil": 1329.0,
+   "satisFiyatiKdvDahil": 2499.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 187.17,
+    "TEX": 182.2
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1403",
+   "urunAdi": "BASIC",
+   "desi": 10.00533333333333,
+   "listeFiyatiKdvDahil": 1149.0,
+   "satisFiyatiKdvDahil": 2799.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 169.84,
+    "TEX": 164.18
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1404",
+   "urunAdi": "MINI BALCONY",
+   "desi": 1.86,
+   "listeFiyatiKdvDahil": 499.0,
+   "satisFiyatiKdvDahil": 1549.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 81.95,
+    "TEX": 81.95
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1405",
+   "urunAdi": "MEDIUM BALCONY",
+   "desi": 2.0,
+   "listeFiyatiKdvDahil": 699.0,
+   "satisFiyatiKdvDahil": 1699.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 81.95,
+    "TEX": 81.95
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1406",
+   "urunAdi": "BIG BALCONY",
+   "desi": 2.75,
+   "listeFiyatiKdvDahil": 819.0,
+   "satisFiyatiKdvDahil": 1899.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 100.0,
+    "TEX": 100.2
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1407",
+   "urunAdi": "DOUBLE FLY",
+   "desi": 18.666,
+   "listeFiyatiKdvDahil": 1699.0,
+   "satisFiyatiKdvDahil": 3499.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 249.97,
+    "TEX": 243.28
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1408",
+   "urunAdi": "BASIC BUTTERFLY",
+   "desi": 14.518,
+   "listeFiyatiKdvDahil": 1149.0,
+   "satisFiyatiKdvDahil": 1899.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 205.14,
+    "TEX": 198.1
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1409",
+   "urunAdi": "SIDE WING",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1499.0,
+   "satisFiyatiKdvDahil": 4099.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 215.08,
+    "TEX": 206.03
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1451",
+   "urunAdi": "WING NATUREL",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1329.0,
+   "satisFiyatiKdvDahil": 2949.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 215.08,
+    "TEX": 206.03
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1452",
+   "urunAdi": "BUTTERFLY NATUREL",
+   "desi": 12.444,
+   "listeFiyatiKdvDahil": 1049.0,
+   "satisFiyatiKdvDahil": 2099.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 187.17,
+    "TEX": 182.2
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1453",
+   "urunAdi": "BASIC NATUREL",
+   "desi": 10.00533333333333,
+   "listeFiyatiKdvDahil": 1049.0,
+   "satisFiyatiKdvDahil": 2499.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 169.84,
+    "TEX": 164.18
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1454",
+   "urunAdi": "MINI BALCONY NAT.",
+   "desi": 1.86,
+   "listeFiyatiKdvDahil": 459.0,
+   "satisFiyatiKdvDahil": 1249.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 81.95,
+    "TEX": 81.95
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1455",
+   "urunAdi": "MEDIUM BALCONY NAT.",
+   "desi": 2.0,
+   "listeFiyatiKdvDahil": 579.0,
+   "satisFiyatiKdvDahil": 1499.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 81.95,
+    "TEX": 81.95
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1456",
+   "urunAdi": "BIG BALCONY NAT.",
+   "desi": 2.75,
+   "listeFiyatiKdvDahil": 699.0,
+   "satisFiyatiKdvDahil": 1649.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 100.0,
+    "TEX": 100.2
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1457",
+   "urunAdi": "DOUBLE FLY NATUREL",
+   "desi": 18.666,
+   "listeFiyatiKdvDahil": 1399.0,
+   "satisFiyatiKdvDahil": 3299.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 249.97,
+    "TEX": 243.28
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1458",
+   "urunAdi": "BASIC BUTTERFLY NATUREL",
+   "desi": 14.518,
+   "listeFiyatiKdvDahil": 899.0,
+   "satisFiyatiKdvDahil": 1849.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 205.14,
+    "TEX": 198.1
+   }
+  },
+  {
+   "kanalKodu": "TRENDYOL",
+   "urunKodu": "AHDRY1459",
+   "urunAdi": "SIDE WING NATUREL",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1299.0,
+   "satisFiyatiKdvDahil": 3799.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 21.0,
+   "kargo": {
+    "PTT": 215.08,
+    "TEX": 206.03
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHBRD1301",
+   "urunAdi": "PROBOARD",
+   "desi": 17.03270833333333,
+   "listeFiyatiKdvDahil": 3149.0,
+   "satisFiyatiKdvDahil": 5599.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 18.0,
+   "kargo": {
+    "HEPSİJET": 223.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHBRD1303",
+   "urunAdi": "BOARD COVER",
+   "desi": 1.0,
+   "listeFiyatiKdvDahil": 360.0,
+   "satisFiyatiKdvDahil": 929.99,
+   "kdvOrani": 10.0,
+   "komisyonOrani": 18.0,
+   "kargo": {
+    "HEPSİJET": 81.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1401",
+   "urunAdi": "WING",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1599.0,
+   "satisFiyatiKdvDahil": 3999.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 212.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1402",
+   "urunAdi": "BUTTERFLY",
+   "desi": 12.444,
+   "listeFiyatiKdvDahil": 1329.0,
+   "satisFiyatiKdvDahil": 3199.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 189.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1403",
+   "urunAdi": "BASIC",
+   "desi": 10.00533333333333,
+   "listeFiyatiKdvDahil": 1149.0,
+   "satisFiyatiKdvDahil": 3299.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 159.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1404",
+   "urunAdi": "MINI BALCONY",
+   "desi": 1.86,
+   "listeFiyatiKdvDahil": 499.0,
+   "satisFiyatiKdvDahil": 1199.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 81.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1405",
+   "urunAdi": "MEDIUM BALCONY",
+   "desi": 2.0,
+   "listeFiyatiKdvDahil": 699.0,
+   "satisFiyatiKdvDahil": 1299.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 81.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1406",
+   "urunAdi": "BIG BALCONY",
+   "desi": 2.75,
+   "listeFiyatiKdvDahil": 819.0,
+   "satisFiyatiKdvDahil": 1499.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 99.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1407",
+   "urunAdi": "DOUBLE FLY",
+   "desi": 18.666,
+   "listeFiyatiKdvDahil": 1699.0,
+   "satisFiyatiKdvDahil": 4499.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 253.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1408",
+   "urunAdi": "BASIC BUTTERFLY",
+   "desi": 14.518,
+   "listeFiyatiKdvDahil": 1149.0,
+   "satisFiyatiKdvDahil": 2799.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 201.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1409",
+   "urunAdi": "SIDE WING",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1499.0,
+   "satisFiyatiKdvDahil": 3899.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 212.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1451",
+   "urunAdi": "WING NATUREL",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1329.0,
+   "satisFiyatiKdvDahil": 3599.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 212.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1452",
+   "urunAdi": "BUTTERFLY NATUREL",
+   "desi": 12.444,
+   "listeFiyatiKdvDahil": 1049.0,
+   "satisFiyatiKdvDahil": 2899.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 189.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1453",
+   "urunAdi": "BASIC NATUREL",
+   "desi": 10.00533333333333,
+   "listeFiyatiKdvDahil": 1049.0,
+   "satisFiyatiKdvDahil": 2949.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 159.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1454",
+   "urunAdi": "MINI BALCONY NAT.",
+   "desi": 1.86,
+   "listeFiyatiKdvDahil": 459.0,
+   "satisFiyatiKdvDahil": 999.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 81.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1455",
+   "urunAdi": "MEDIUM BALCONY NAT.",
+   "desi": 2.0,
+   "listeFiyatiKdvDahil": 579.0,
+   "satisFiyatiKdvDahil": 1199.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 81.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1456",
+   "urunAdi": "BIG BALCONY NAT.",
+   "desi": 2.75,
+   "listeFiyatiKdvDahil": 699.0,
+   "satisFiyatiKdvDahil": 1349.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 99.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1457",
+   "urunAdi": "DOUBLE FLY NATUREL",
+   "desi": 18.666,
+   "listeFiyatiKdvDahil": 1399.0,
+   "satisFiyatiKdvDahil": 3999.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 253.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1458",
+   "urunAdi": "BASIC BUTTERFLY NATUREL",
+   "desi": 14.518,
+   "listeFiyatiKdvDahil": 899.0,
+   "satisFiyatiKdvDahil": 2549.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 201.99
+   }
+  },
+  {
+   "kanalKodu": "HEPSIBURADA",
+   "urunKodu": "AHDRY1459",
+   "urunAdi": "SIDE WING NATUREL",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1299.0,
+   "satisFiyatiKdvDahil": 3499.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 22.0,
+   "kargo": {
+    "HEPSİJET": 212.99
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHBRD1301",
+   "urunAdi": "PROBOARD",
+   "desi": 17.03270833333333,
+   "listeFiyatiKdvDahil": 3149.0,
+   "satisFiyatiKdvDahil": 5499.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 208.57
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHBRD1303",
+   "urunAdi": "BOARD COVER",
+   "desi": 1.0,
+   "listeFiyatiKdvDahil": 360.0,
+   "satisFiyatiKdvDahil": 929.99,
+   "kdvOrani": 10.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 81.82
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1401",
+   "urunAdi": "WING",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1599.0,
+   "satisFiyatiKdvDahil": 3799.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 192.83
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1402",
+   "urunAdi": "BUTTERFLY",
+   "desi": 12.444,
+   "listeFiyatiKdvDahil": 1329.0,
+   "satisFiyatiKdvDahil": 2999.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 169.22
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1403",
+   "urunAdi": "BASIC",
+   "desi": 10.00533333333333,
+   "listeFiyatiKdvDahil": 1149.0,
+   "satisFiyatiKdvDahil": 3099.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 153.48
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1404",
+   "urunAdi": "MINI BALCONY",
+   "desi": 1.86,
+   "listeFiyatiKdvDahil": 499.0,
+   "satisFiyatiKdvDahil": 1149.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 81.82
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1405",
+   "urunAdi": "MEDIUM BALCONY",
+   "desi": 2.0,
+   "listeFiyatiKdvDahil": 699.0,
+   "satisFiyatiKdvDahil": 1299.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 81.82
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1406",
+   "urunAdi": "BIG BALCONY",
+   "desi": 2.75,
+   "listeFiyatiKdvDahil": 819.0,
+   "satisFiyatiKdvDahil": 1449.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 101.29
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1407",
+   "urunAdi": "DOUBLE FLY",
+   "desi": 18.666,
+   "listeFiyatiKdvDahil": 1699.0,
+   "satisFiyatiKdvDahil": 4399.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 216.44
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1408",
+   "urunAdi": "BASIC BUTTERFLY",
+   "desi": 14.518,
+   "listeFiyatiKdvDahil": 1149.0,
+   "satisFiyatiKdvDahil": 2799.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 192.83
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1409",
+   "urunAdi": "SIDE WING",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1499.0,
+   "satisFiyatiKdvDahil": 3699.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 192.83
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1451",
+   "urunAdi": "WING NATUREL",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1329.0,
+   "satisFiyatiKdvDahil": 3499.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 192.83
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1452",
+   "urunAdi": "BUTTERFLY NATUREL",
+   "desi": 12.444,
+   "listeFiyatiKdvDahil": 1049.0,
+   "satisFiyatiKdvDahil": 2749.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 169.22
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1453",
+   "urunAdi": "BASIC NATUREL",
+   "desi": 10.00533333333333,
+   "listeFiyatiKdvDahil": 1049.0,
+   "satisFiyatiKdvDahil": 2749.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 153.48
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1454",
+   "urunAdi": "MINI BALCONY NAT.",
+   "desi": 1.86,
+   "listeFiyatiKdvDahil": 459.0,
+   "satisFiyatiKdvDahil": 999.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 81.82
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1455",
+   "urunAdi": "MEDIUM BALCONY NAT.",
+   "desi": 2.0,
+   "listeFiyatiKdvDahil": 579.0,
+   "satisFiyatiKdvDahil": 1149.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 81.82
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1456",
+   "urunAdi": "BIG BALCONY NAT.",
+   "desi": 2.75,
+   "listeFiyatiKdvDahil": 699.0,
+   "satisFiyatiKdvDahil": 1299.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 101.29
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1457",
+   "urunAdi": "DOUBLE FLY NATUREL",
+   "desi": 18.666,
+   "listeFiyatiKdvDahil": 1399.0,
+   "satisFiyatiKdvDahil": 3849.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 216.44
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1458",
+   "urunAdi": "BASIC BUTTERFLY NATUREL",
+   "desi": 14.518,
+   "listeFiyatiKdvDahil": 899.0,
+   "satisFiyatiKdvDahil": 2499.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 192.83
+   }
+  },
+  {
+   "kanalKodu": "N11",
+   "urunKodu": "AHDRY1459",
+   "urunAdi": "SIDE WING NATUREL",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1299.0,
+   "satisFiyatiKdvDahil": 3299.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "PTT": 192.83
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHBRD1301",
+   "urunAdi": "PROBOARD",
+   "desi": 17.03270833333333,
+   "listeFiyatiKdvDahil": 3149.0,
+   "satisFiyatiKdvDahil": 5099.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 240.92
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHBRD1303",
+   "urunAdi": "BOARD COVER",
+   "desi": 1.0,
+   "listeFiyatiKdvDahil": 360.0,
+   "satisFiyatiKdvDahil": 899.99,
+   "kdvOrani": 10.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 85.08
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1401",
+   "urunAdi": "WING",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1599.0,
+   "satisFiyatiKdvDahil": 3299.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 223.01
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1402",
+   "urunAdi": "BUTTERFLY",
+   "desi": 12.444,
+   "listeFiyatiKdvDahil": 1329.0,
+   "satisFiyatiKdvDahil": 2649.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 196.14
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1403",
+   "urunAdi": "BASIC",
+   "desi": 10.00533333333333,
+   "listeFiyatiKdvDahil": 1149.0,
+   "satisFiyatiKdvDahil": 2749.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 223.01
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1404",
+   "urunAdi": "MINI BALCONY",
+   "desi": 1.86,
+   "listeFiyatiKdvDahil": 499.0,
+   "satisFiyatiKdvDahil": 999.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 85.08
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1405",
+   "urunAdi": "MEDIUM BALCONY",
+   "desi": 2.0,
+   "listeFiyatiKdvDahil": 699.0,
+   "satisFiyatiKdvDahil": 1149.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 85.08
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1406",
+   "urunAdi": "BIG BALCONY",
+   "desi": 2.75,
+   "listeFiyatiKdvDahil": 819.0,
+   "satisFiyatiKdvDahil": 1249.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 103.0
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1407",
+   "urunAdi": "DOUBLE FLY",
+   "desi": 18.666,
+   "listeFiyatiKdvDahil": 1699.0,
+   "satisFiyatiKdvDahil": 3849.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 259.73
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1408",
+   "urunAdi": "BASIC BUTTERFLY",
+   "desi": 14.518,
+   "listeFiyatiKdvDahil": 1149.0,
+   "satisFiyatiKdvDahil": 2449.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 223.01
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1409",
+   "urunAdi": "SIDE WING",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1499.0,
+   "satisFiyatiKdvDahil": 3199.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 223.01
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1451",
+   "urunAdi": "WING NATUREL",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1329.0,
+   "satisFiyatiKdvDahil": 3049.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 223.01
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1452",
+   "urunAdi": "BUTTERFLY NATUREL",
+   "desi": 12.444,
+   "listeFiyatiKdvDahil": 1049.0,
+   "satisFiyatiKdvDahil": 2399.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 196.14
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1453",
+   "urunAdi": "BASIC NATUREL",
+   "desi": 10.00533333333333,
+   "listeFiyatiKdvDahil": 1049.0,
+   "satisFiyatiKdvDahil": 2499.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 223.01
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1454",
+   "urunAdi": "MINI BALCONY NAT.",
+   "desi": 1.86,
+   "listeFiyatiKdvDahil": 459.0,
+   "satisFiyatiKdvDahil": 899.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 85.08
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1455",
+   "urunAdi": "MEDIUM BALCONY NAT.",
+   "desi": 2.0,
+   "listeFiyatiKdvDahil": 579.0,
+   "satisFiyatiKdvDahil": 999.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 85.08
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1456",
+   "urunAdi": "BIG BALCONY NAT.",
+   "desi": 2.75,
+   "listeFiyatiKdvDahil": 699.0,
+   "satisFiyatiKdvDahil": 1149.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 103.0
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1457",
+   "urunAdi": "DOUBLE FLY NATUREL",
+   "desi": 18.666,
+   "listeFiyatiKdvDahil": 1399.0,
+   "satisFiyatiKdvDahil": 3499.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 259.73
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1458",
+   "urunAdi": "BASIC BUTTERFLY NATUREL",
+   "desi": 14.518,
+   "listeFiyatiKdvDahil": 899.0,
+   "satisFiyatiKdvDahil": 2199.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 223.01
+   }
+  },
+  {
+   "kanalKodu": "PAZARAMA",
+   "urunKodu": "AHDRY1459",
+   "urunAdi": "SIDE WING NATUREL",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1299.0,
+   "satisFiyatiKdvDahil": 2849.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "PTT": 223.01
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHBRD1301",
+   "urunAdi": "PROBOARD",
+   "desi": 17.03270833333333,
+   "listeFiyatiKdvDahil": 3149.0,
+   "satisFiyatiKdvDahil": 5399.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 20.0,
+   "kargo": {
+    "ARAS": 251.63,
+    "SÜRAT": 251.69
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHBRD1303",
+   "urunAdi": "BOARD COVER",
+   "desi": 1.0,
+   "listeFiyatiKdvDahil": 360.0,
+   "satisFiyatiKdvDahil": 899.99,
+   "kdvOrani": 10.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 91.46,
+    "SÜRAT": 96.51
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1401",
+   "urunAdi": "WING",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1599.0,
+   "satisFiyatiKdvDahil": 3299.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 226.34,
+    "SÜRAT": 226.39
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1402",
+   "urunAdi": "BUTTERFLY",
+   "desi": 12.444,
+   "listeFiyatiKdvDahil": 1329.0,
+   "satisFiyatiKdvDahil": 2649.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 202.06,
+    "SÜRAT": 202.13
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1403",
+   "urunAdi": "BASIC",
+   "desi": 10.00533333333333,
+   "listeFiyatiKdvDahil": 1149.0,
+   "satisFiyatiKdvDahil": 2749.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 185.85,
+    "SÜRAT": 184.37
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1404",
+   "urunAdi": "MINI BALCONY",
+   "desi": 1.86,
+   "listeFiyatiKdvDahil": 499.0,
+   "satisFiyatiKdvDahil": 999.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 101.36,
+    "SÜRAT": 96.51
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1405",
+   "urunAdi": "MEDIUM BALCONY",
+   "desi": 2.0,
+   "listeFiyatiKdvDahil": 699.0,
+   "satisFiyatiKdvDahil": 1149.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 101.36,
+    "SÜRAT": 99.41
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1406",
+   "urunAdi": "BIG BALCONY",
+   "desi": 2.75,
+   "listeFiyatiKdvDahil": 819.0,
+   "satisFiyatiKdvDahil": 1249.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 113.34,
+    "SÜRAT": 113.92
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1407",
+   "urunAdi": "DOUBLE FLY",
+   "desi": 18.666,
+   "listeFiyatiKdvDahil": 1699.0,
+   "satisFiyatiKdvDahil": 3849.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 276.95,
+    "SÜRAT": 277.06
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1408",
+   "urunAdi": "BASIC BUTTERFLY",
+   "desi": 14.518,
+   "listeFiyatiKdvDahil": 1149.0,
+   "satisFiyatiKdvDahil": 2449.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 226.34,
+    "SÜRAT": 226.39
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1409",
+   "urunAdi": "SIDE WING",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1499.0,
+   "satisFiyatiKdvDahil": 3199.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 226.34,
+    "SÜRAT": 226.39
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1451",
+   "urunAdi": "WING NATUREL",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1329.0,
+   "satisFiyatiKdvDahil": 3049.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 226.34,
+    "SÜRAT": 226.39
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1452",
+   "urunAdi": "BUTTERFLY NATUREL",
+   "desi": 12.444,
+   "listeFiyatiKdvDahil": 1049.0,
+   "satisFiyatiKdvDahil": 2399.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 202.06,
+    "SÜRAT": 202.13
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1453",
+   "urunAdi": "BASIC NATUREL",
+   "desi": 10.00533333333333,
+   "listeFiyatiKdvDahil": 1049.0,
+   "satisFiyatiKdvDahil": 2499.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 185.85,
+    "SÜRAT": 184.37
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1454",
+   "urunAdi": "MINI BALCONY NAT.",
+   "desi": 1.86,
+   "listeFiyatiKdvDahil": 459.0,
+   "satisFiyatiKdvDahil": 899.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 101.36,
+    "SÜRAT": 96.51
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1455",
+   "urunAdi": "MEDIUM BALCONY NAT.",
+   "desi": 2.0,
+   "listeFiyatiKdvDahil": 579.0,
+   "satisFiyatiKdvDahil": 999.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 101.36,
+    "SÜRAT": 99.41
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1456",
+   "urunAdi": "BIG BALCONY NAT.",
+   "desi": 2.75,
+   "listeFiyatiKdvDahil": 699.0,
+   "satisFiyatiKdvDahil": 1149.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 113.34,
+    "SÜRAT": 113.92
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1457",
+   "urunAdi": "DOUBLE FLY NATUREL",
+   "desi": 18.666,
+   "listeFiyatiKdvDahil": 1399.0,
+   "satisFiyatiKdvDahil": 3499.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 276.95,
+    "SÜRAT": 277.06
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1458",
+   "urunAdi": "BASIC BUTTERFLY NATUREL",
+   "desi": 14.518,
+   "listeFiyatiKdvDahil": 899.0,
+   "satisFiyatiKdvDahil": 2199.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 226.34,
+    "SÜRAT": 226.39
+   }
+  },
+  {
+   "kanalKodu": "CICEKSEPETI",
+   "urunKodu": "AHDRY1459",
+   "urunAdi": "SIDE WING NATUREL",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1299.0,
+   "satisFiyatiKdvDahil": 2849.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 17.0,
+   "kargo": {
+    "ARAS": 226.34,
+    "SÜRAT": 226.39
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHBRD1301",
+   "urunAdi": "PROBOARD",
+   "desi": 17.03270833333333,
+   "listeFiyatiKdvDahil": 3149.0,
+   "satisFiyatiKdvDahil": 4299.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 224.41
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHBRD1303",
+   "urunAdi": "BOARD COVER",
+   "desi": 1.0,
+   "listeFiyatiKdvDahil": 360.0,
+   "satisFiyatiKdvDahil": 749.0,
+   "kdvOrani": 10.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 86.32
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1401",
+   "urunAdi": "WING",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1599.0,
+   "satisFiyatiKdvDahil": 2799.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 207.15
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1402",
+   "urunAdi": "BUTTERFLY",
+   "desi": 12.444,
+   "listeFiyatiKdvDahil": 1329.0,
+   "satisFiyatiKdvDahil": 2199.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 189.9
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1403",
+   "urunAdi": "BASIC",
+   "desi": 10.00533333333333,
+   "listeFiyatiKdvDahil": 1149.0,
+   "satisFiyatiKdvDahil": 2199.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 153.65
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1404",
+   "urunAdi": "MINI BALCONY",
+   "desi": 1.86,
+   "listeFiyatiKdvDahil": 499.0,
+   "satisFiyatiKdvDahil": 849.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 86.32
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1405",
+   "urunAdi": "MEDIUM BALCONY",
+   "desi": 2.0,
+   "listeFiyatiKdvDahil": 699.0,
+   "satisFiyatiKdvDahil": 949.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 86.32
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1406",
+   "urunAdi": "BIG BALCONY",
+   "desi": 2.75,
+   "listeFiyatiKdvDahil": 819.0,
+   "satisFiyatiKdvDahil": 1049.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 96.21
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1407",
+   "urunAdi": "DOUBLE FLY",
+   "desi": 18.666,
+   "listeFiyatiKdvDahil": 1699.0,
+   "satisFiyatiKdvDahil": 3149.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 241.68
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1408",
+   "urunAdi": "BASIC BUTTERFLY",
+   "desi": 14.518,
+   "listeFiyatiKdvDahil": 1149.0,
+   "satisFiyatiKdvDahil": 1999.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 200.25
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1409",
+   "urunAdi": "SIDE WING",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1499.0,
+   "satisFiyatiKdvDahil": 2599.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 207.15
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1451",
+   "urunAdi": "WING NATUREL",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1329.0,
+   "satisFiyatiKdvDahil": 2499.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 207.15
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1452",
+   "urunAdi": "BUTTERFLY NATUREL",
+   "desi": 12.444,
+   "listeFiyatiKdvDahil": 1049.0,
+   "satisFiyatiKdvDahil": 1999.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 189.9
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1453",
+   "urunAdi": "BASIC NATUREL",
+   "desi": 10.00533333333333,
+   "listeFiyatiKdvDahil": 1049.0,
+   "satisFiyatiKdvDahil": 1999.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 153.65
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1454",
+   "urunAdi": "MINI BALCONY NAT.",
+   "desi": 1.86,
+   "listeFiyatiKdvDahil": 459.0,
+   "satisFiyatiKdvDahil": 739.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 86.32
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1455",
+   "urunAdi": "MEDIUM BALCONY NAT.",
+   "desi": 2.0,
+   "listeFiyatiKdvDahil": 579.0,
+   "satisFiyatiKdvDahil": 839.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 86.32
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1456",
+   "urunAdi": "BIG BALCONY NAT.",
+   "desi": 2.75,
+   "listeFiyatiKdvDahil": 699.0,
+   "satisFiyatiKdvDahil": 939.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 96.21
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1457",
+   "urunAdi": "DOUBLE FLY NATUREL",
+   "desi": 18.666,
+   "listeFiyatiKdvDahil": 1399.0,
+   "satisFiyatiKdvDahil": 2799.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 241.68
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1458",
+   "urunAdi": "BASIC BUTTERFLY NATUREL",
+   "desi": 14.518,
+   "listeFiyatiKdvDahil": 899.0,
+   "satisFiyatiKdvDahil": 1799.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 200.25
+   }
+  },
+  {
+   "kanalKodu": "IDEFIX",
+   "urunKodu": "AHDRY1459",
+   "urunAdi": "SIDE WING NATUREL",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1299.0,
+   "satisFiyatiKdvDahil": 2349.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 6.0,
+   "kargo": {
+    "HEPSİJET": 207.15
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHBRD1301",
+   "urunAdi": "PROBOARD",
+   "desi": 17.03270833333333,
+   "listeFiyatiKdvDahil": 3149.0,
+   "satisFiyatiKdvDahil": 3999.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 230.0
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHBRD1303",
+   "urunAdi": "BOARD COVER",
+   "desi": 1.0,
+   "listeFiyatiKdvDahil": 360.0,
+   "satisFiyatiKdvDahil": 699.0,
+   "kdvOrani": 10.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 81.0
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1401",
+   "urunAdi": "WING",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1599.0,
+   "satisFiyatiKdvDahil": 2599.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 200.0
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1402",
+   "urunAdi": "BUTTERFLY",
+   "desi": 12.444,
+   "listeFiyatiKdvDahil": 1329.0,
+   "satisFiyatiKdvDahil": 2099.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 175.0
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1403",
+   "urunAdi": "BASIC",
+   "desi": 10.00533333333333,
+   "listeFiyatiKdvDahil": 1149.0,
+   "satisFiyatiKdvDahil": 2099.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 161.77
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1404",
+   "urunAdi": "MINI BALCONY",
+   "desi": 1.86,
+   "listeFiyatiKdvDahil": 499.0,
+   "satisFiyatiKdvDahil": 799.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 80.58
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1405",
+   "urunAdi": "MEDIUM BALCONY",
+   "desi": 2.0,
+   "listeFiyatiKdvDahil": 699.0,
+   "satisFiyatiKdvDahil": 899.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 80.58
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1406",
+   "urunAdi": "BIG BALCONY",
+   "desi": 2.75,
+   "listeFiyatiKdvDahil": 819.0,
+   "satisFiyatiKdvDahil": 999.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 93.63
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1407",
+   "urunAdi": "DOUBLE FLY",
+   "desi": 18.666,
+   "listeFiyatiKdvDahil": 1699.0,
+   "satisFiyatiKdvDahil": 2999.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 227.46
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1408",
+   "urunAdi": "BASIC BUTTERFLY",
+   "desi": 14.518,
+   "listeFiyatiKdvDahil": 1149.0,
+   "satisFiyatiKdvDahil": 1899.99,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 188.82
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1409",
+   "urunAdi": "SIDE WING",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1499.0,
+   "satisFiyatiKdvDahil": 2499.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 199.4
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1451",
+   "urunAdi": "WING NATUREL",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1329.0,
+   "satisFiyatiKdvDahil": 2349.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 199.4
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1452",
+   "urunAdi": "BUTTERFLY NATUREL",
+   "desi": 12.444,
+   "listeFiyatiKdvDahil": 1049.0,
+   "satisFiyatiKdvDahil": 1899.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 175.64
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1453",
+   "urunAdi": "BASIC NATUREL",
+   "desi": 10.00533333333333,
+   "listeFiyatiKdvDahil": 1049.0,
+   "satisFiyatiKdvDahil": 1899.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 161.77
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1454",
+   "urunAdi": "MINI BALCONY NAT.",
+   "desi": 1.86,
+   "listeFiyatiKdvDahil": 459.0,
+   "satisFiyatiKdvDahil": 699.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 80.58
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1455",
+   "urunAdi": "MEDIUM BALCONY NAT.",
+   "desi": 2.0,
+   "listeFiyatiKdvDahil": 579.0,
+   "satisFiyatiKdvDahil": 799.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 80.58
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1456",
+   "urunAdi": "BIG BALCONY NAT.",
+   "desi": 2.75,
+   "listeFiyatiKdvDahil": 699.0,
+   "satisFiyatiKdvDahil": 899.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 93.63
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1457",
+   "urunAdi": "DOUBLE FLY NATUREL",
+   "desi": 18.666,
+   "listeFiyatiKdvDahil": 1399.0,
+   "satisFiyatiKdvDahil": 2699.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 227.46
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1458",
+   "urunAdi": "BASIC BUTTERFLY NATUREL",
+   "desi": 14.518,
+   "listeFiyatiKdvDahil": 899.0,
+   "satisFiyatiKdvDahil": 1699.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 188.82
+   }
+  },
+  {
+   "kanalKodu": "AMAZON",
+   "urunKodu": "AHDRY1459",
+   "urunAdi": "SIDE WING NATUREL",
+   "desi": 15.276,
+   "listeFiyatiKdvDahil": 1299.0,
+   "satisFiyatiKdvDahil": 2249.0,
+   "kdvOrani": 20.0,
+   "komisyonOrani": 1.0,
+   "kargo": {
+    "AMAZON KOLAY GÖNDERİ": 199.4
+   }
+  }
+ ]
+}
