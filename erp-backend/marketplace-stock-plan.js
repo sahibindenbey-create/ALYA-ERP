@@ -39,6 +39,7 @@ function buildStockPlan({ channel, rows }) {
 
     return {
       HariciSku: r.HariciSku,
+      HariciBarkod: r.HariciBarkod ?? null,
       UrunId: r.UrunId,
       UrunKodu: r.UrunKodu ?? null,
       UrunAdi: r.UrunAdi ?? null,
