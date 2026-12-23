@@ -104,7 +104,7 @@ function buildPricingTable({ channel, products, cargoByProduct }) {
   const rows = products.map((p) => {
     const cargo = cargoByProduct?.get?.(p.urunKodu)?.[firm];
     const r = calculateMarketplacePricing({ ...p, kargoTutariKdvHaric: cargo }, channel);
-    return { urunKodu: p.urunKodu, urunAdi: p.urunAdi ?? null, desi: p.desi ?? null, listeFiyatiKdvDahil: p.listeFiyatiKdvDahil ?? null, komisyonOrani: p.komisyonOrani, kdvOrani: p.kdvOrani, kargoFirmasi: firm ?? null, ...r };
+    return { urunKodu: p.urunKodu, urunAdi: p.urunAdi ?? null, desi: p.desi ?? null, listeFiyatiKdvDahil: p.listeFiyatiKdvDahil ?? null, komisyonOrani: p.komisyonOrani, kdvOrani: p.kdvOrani, birimMaliyetKdvHaric: p.birimMaliyetKdvHaric ?? null, kargoFirmasi: firm ?? null, ...r };
   });
   const channelMissing = [];
   if (!TABANLAR.includes(channel?.komisyonTabani)) channelMissing.push('KOMISYON_TABANI');
