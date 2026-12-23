@@ -115,7 +115,7 @@ function createHandlers({ poolPromise, sql, audit }) {
         const cargoByProduct = new Map();
         for (const c of cargo.recordset) { if (!cargoByProduct.has(c.UrunKodu)) cargoByProduct.set(c.UrunKodu, {}); cargoByProduct.get(c.UrunKodu)[c.KargoFirmasi] = Number(c.TutarKdvHaric); }
         const table = buildPricingTable({ channel, products: prods.recordset.map(rowToProduct), cargoByProduct });
-        res.json({ success: true, kanal: channel, ...table });
+        res.json({ success: true, kanal: channel, kargoFirmalari: [...new Set(cargo.recordset.map((c) => c.KargoFirmasi))].sort(), ...table });
       } catch (e) { fail(res, e); }
     },
 

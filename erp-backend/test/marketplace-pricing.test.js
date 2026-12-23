@@ -135,6 +135,8 @@ test('getTable: ayar + ürün + kargo birleşir, çalışma değerini verir', as
   assert.ok(Math.abs(res.body.satirlar[0].satistanKalanKdvHaric - g.beklenen.satistanKalanKdvHaric) <= 0.006);
   assert.ok(e.calls.every((c) => c.p.C === 2));
   assert.ok(e.calls.every((c) => /^\s*SELECT/i.test(c.q)));
+  assert.deepEqual(res.body.kargoFirmalari, ['PTT', 'TEX']);
+  assert.equal(res.body.satirlar[0].birimMaliyetKdvHaric, null);
 });
 
 test('getTable: geçersiz kod 400, bilinmeyen kanal 404', async () => {
