@@ -5,7 +5,7 @@
    - Ödeme davranışı notu, gecikme süresi göstergesi; alınan çeklerin bankası
    - Adres: Google Harita, WhatsApp ile konum gönderme, sevkiyat rotası
 2. Ürün/Hizmet/Fason tek ekranda 3 sekme
-   - Sevk ambalajı (koli, çuval, palet, ilem), içerik adedi, indirme ekipmanı (elle, forklift, vinç)
+   - Sevk ambalajı (koli, çuval, palet), içerik adedi, indirme ekipmanı (elle, forklift, vinç)
 3. Fason: işlem, önce/sonra resimleri, birim (kg/adet), tarihli fiyatlar, gidiş/dönüş şekli, şartname, teklifler, termin, ödeme takvimi
 4. Stok/depo: barkod okuyucu ve Zebra yazıcı (üretime çıkış, fasona gönderim, sipariş giriş/çıkış)
 5. Satış: sipariş, onay, iş emri
