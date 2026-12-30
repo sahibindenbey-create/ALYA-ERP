@@ -281,12 +281,25 @@ app.post('/api/cariler/:id/evrak', uploadCariEvrak.single('dosya'), async (req, 
     if (!req.file) return res.status(400).json({ error: 'Dosya bulunamadı' });
     const pool = await poolPromise;
     const { EvrakTipi, Baslik } = req.body;
-    const dosyaYolu = `/uploads/cari-evrak/${req.file.filename}`;
+    // Evrakı carinin kendi klasörüne, evrak tipiyle adlandırarak taşı
+    const orijinalAd = Buffer.from(req.file.originalname, 'latin1').toString('utf8');
+    const temiz = (v) => String(v || '').replace(/[^\p{L}\p{N} _-]/gu, '_').trim().slice(0, 80);
+    let goreli = req.file.filename;
+    const cari = await pool.request().input('CariId', sql.Int, req.params.id)
+      .query('SELECT CariKodu, CariAdi FROM CariListesi WHERE CariId = @CariId');
+    if (cari.recordset[0]) {
+      const klasor = temiz(`${cari.recordset[0].CariKodu} - ${cari.recordset[0].CariAdi}`);
+      const ad = `${temiz(EvrakTipi || 'Serbest')}_${req.file.filename}`;
+      await fs.promises.mkdir(path.join(UPLOAD_ROOT, 'cari-evrak', klasor), { recursive: true });
+      await fs.promises.rename(req.file.path, path.join(UPLOAD_ROOT, 'cari-evrak', klasor, ad));
+      goreli = `${klasor}/${ad}`;
+    }
+    const dosyaYolu = `/uploads/cari-evrak/${goreli}`;
     const result = await pool.request()
       .input('CariId', sql.Int, req.params.id)
       .input('EvrakTipi', sql.NVarChar, EvrakTipi || 'Serbest')
       .input('Baslik', sql.NVarChar, Baslik || null)
-      .input('DosyaAdi', sql.NVarChar, req.file.originalname)
+      .input('DosyaAdi', sql.NVarChar, orijinalAd)
       .input('DosyaYolu', sql.NVarChar, dosyaYolu)
       .input('DosyaBoyutu', sql.Int, req.file.size)
       .query(`

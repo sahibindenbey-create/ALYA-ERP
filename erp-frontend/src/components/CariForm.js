@@ -4,7 +4,8 @@ import { useParams, useNavigate } from "react-router-dom";
 import { TAX_OFFICES } from "../data/taxOffices";
 import * as LocationSource from "../data/turkiyeIlIlce"; 
 import ExportToolbar from "./ExportToolbar";
-import CariEvrakYonetimi from "./CariEvrakYonetimi";
+import CariEvrakYonetimi, { evrakYukle } from "./CariEvrakYonetimi";
+import PostaKoduSecici from "./PostaKoduSecici";
 import "./CariForm.css";
 
 const CariForm = ({ mode = "giris" }) => {
@@ -46,7 +47,7 @@ const CariForm = ({ mode = "giris" }) => {
 
   const cariTipiToLabel = (val) => (val === 1 ? "Müşteri" : val === 2 ? "Tedarikçi" : "Her İkisi");
 
-  const handleEdit = (item) => {
+  const handleEdit = (item) => { setBekleyenEvrak([]);
     setEditingId(item.CariId);
     setFormData({
       companyId: item.CompanyId || 1,
@@ -84,7 +85,7 @@ const CariForm = ({ mode = "giris" }) => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleCancelEdit = () => {
+  const handleCancelEdit = () => { setBekleyenEvrak([]);
     setEditingId(null);
     setFormData(emptyForm);
   };
@@ -152,6 +153,9 @@ const CariForm = ({ mode = "giris" }) => {
   }, [formData.cariTipi, savedData, editingId]);
 
   const handleChange = (e) => {
+    // Kullanıcı il/ilçe değiştirirse eski posta kodu geçersizdir
+    const adres = /^(fatura|sevkiyat)(Il|Ilce)$/.exec(e.target.name);
+    if (adres) setFormData(prev => ({ ...prev, [`${adres[1]}PostaKodu`]: "" }));
     const { name, value } = e.target;
     if (["tcNo", "vergiNo", "yetkili1Cep", "yetkili2Cep", "riskLimiti", "vadeGunu"].includes(name)) {
       if (!/^\d*$/.test(value)) return;
@@ -205,6 +209,7 @@ const CariForm = ({ mode = "giris" }) => {
   });
 
   const [saving, setSaving] = useState(false);
+  const [bekleyenEvrak, setBekleyenEvrak] = useState([]);
   const savingRef = React.useRef(false);
 
   const handleSave = async () => {
@@ -217,7 +222,8 @@ const CariForm = ({ mode = "giris" }) => {
       item.CariId !== editingId &&
       (item.MusteriTuru === "Gerçek Kişi" ? item.TCNo : item.VergiNo) === identityValue && identityValue !== ""
     );
-    if (isDuplicate) return alert(`HATA: ${identityValue} numaralı kayıt zaten mevcut!`);
+    // TC bilinmediğinde girilen 11111111111 mükerrer sayılmaz
+    if (isDuplicate && !(formData.musteriTuru === "Gerçek Kişi" && identityValue === "11111111111")) return alert(`HATA: ${identityValue} numaralı kayıt zaten mevcut!`);
 
     savingRef.current = true;
     setSaving(true);
@@ -226,7 +232,21 @@ const CariForm = ({ mode = "giris" }) => {
         await axios.put(`http://localhost:5000/api/cariler/${editingId}`, buildPayload());
         alert("Cari güncellendi.");
       } else {
-        await axios.post("http://localhost:5000/api/cariler", buildPayload());
+        const { data } = await axios.post("http://localhost:5000/api/cariler", buildPayload());
+        const yeniId = data?.data?.CariId;
+        const kalan = [];
+        for (const e of bekleyenEvrak) {
+          try { await evrakYukle(yeniId, e); } catch { kalan.push(e); }
+        }
+        if (kalan.length) {
+          // Cari kaydedildi; tekrar kayıt açılmaması için düzenleme moduna geç
+          setBekleyenEvrak([]);
+          setEditingId(yeniId);
+          fetchCariler();
+          alert(`Cari kaydedildi ancak şu evraklar yüklenemedi, lütfen tekrar seçin:\n${kalan.map(e => e.file.name).join("\n")}`);
+          return;
+        }
+        setBekleyenEvrak([]);
         alert("Cari SQL Server'a Kaydedildi.");
       }
       setEditingId(null);
@@ -399,6 +419,7 @@ const CariForm = ({ mode = "giris" }) => {
                 {(illerListesi.find(x => x.name === formData.faturaIl)?.districts || []).map(ilce => <option key={ilce} value={ilce}>{ilce}</option>)}
               </select>
             </div>
+            <PostaKoduSecici il={formData.faturaIl} ilce={formData.faturaIlce} onSec={(kod) => setFormData(f => ({ ...f, faturaPostaKodu: kod }))} />
             <input name="faturaPostaKodu" value={formData.faturaPostaKodu} onChange={handleChange} placeholder="Posta Kodu" maxLength={10} className="mt-10" style={{ maxWidth: 160 }} />
             <textarea name="faturaAdresDetay" value={formData.faturaAdresDetay} onChange={handleChange} placeholder="Fatura Adresi..." className="mt-10" />
             <div className="copy-option" onClick={() => setAyniAdres(!ayniAdres)}>
@@ -417,6 +438,7 @@ const CariForm = ({ mode = "giris" }) => {
                     {(illerListesi.find(x => x.name === formData.sevkiyatIl)?.districts || []).map(ilce => <option key={ilce} value={ilce}>{ilce}</option>)}
                   </select>
                 </div>
+                <PostaKoduSecici il={formData.sevkiyatIl} ilce={formData.sevkiyatIlce} onSec={(kod) => setFormData(f => ({ ...f, sevkiyatPostaKodu: kod }))} />
                 <input name="sevkiyatPostaKodu" value={formData.sevkiyatPostaKodu} onChange={handleChange} placeholder="Posta Kodu" maxLength={10} className="mt-10" style={{ maxWidth: 160 }} />
                 <textarea name="sevkiyatAdresDetay" value={formData.sevkiyatAdresDetay} onChange={handleChange} placeholder="Sevkiyat Adresi..." className="mt-10" />
               </div>
@@ -469,7 +491,7 @@ const CariForm = ({ mode = "giris" }) => {
             </div>
           </section>
 
-          <CariEvrakYonetimi cariId={editingId} />
+          <CariEvrakYonetimi key={editingId || "yeni"} cariId={editingId} bekleyen={bekleyenEvrak} setBekleyen={setBekleyenEvrak} />
         </div>
 
         <div className="cari-footer">
