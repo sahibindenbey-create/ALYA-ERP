@@ -35,7 +35,7 @@ export default function Ahbrd1301UretimAgaciV2(){
  const [urunler,setUrunler]=useState([]),[receteler,setReceteler]=useState([]),[inputs,setInputs]=useState(blank),[outputs,setOutputs]=useState({}),[active,setActive]=useState('TABLA'),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  const load=async()=>{const [u,r]=await Promise.all([axios.get(`${API}/urunler`),axios.get(`${API}/recete-yonetim`)]);const products=u.data||[];setUrunler(products);setReceteler(r.data||[]);const out={},ins=inputs.map(x=>{const h=match(products,x.name);return h?{...x,urunId:h.UrunId}:x});for(const s of STAGES){const h=match(products,s.key==='MAMUL'?'AHBRD 1301':s.output);if(h)out[s.key]=h.UrunId;}setOutputs(out);setInputs(ins);};
  useEffect(()=>{load().catch(e=>setMessage(e.response?.data?.error||'Ürün/reçete listesi alınamadı.'));},[]);
- const productOptions=useMemo(()=>urunler.filter(u=>u.Tur!=='Hizmet').map(u=>({value:u.UrunId,label:u.UrunAdi,sublabel:u.UrunKodu})),[urunler]);
+ const productOptions=useMemo(()=>urunler.filter(u=>!['Hizmet','Fason'].includes(u.Tur)).map(u=>({value:u.UrunId,label:u.UrunAdi,sublabel:u.UrunKodu})),[urunler]);
  const allOptions=useMemo(()=>urunler.map(u=>({value:u.UrunId,label:u.UrunAdi,sublabel:u.UrunKodu})),[urunler]);
  const recipeByCode=useMemo(()=>Object.fromEntries(receteler.map(r=>[r.ReceteKodu,r])),[receteler]);
  const stage=STAGES.find(s=>s.key===active), rows=inputs.filter(x=>x.stage===active);

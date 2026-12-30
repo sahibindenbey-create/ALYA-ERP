@@ -70,7 +70,7 @@ module.exports = function registerStokRoutes(app) {
           FROM dbo.Urunler WITH (UPDLOCK,HOLDLOCK)
           WHERE UrunId=@UrunId AND CompanyId=@SessionCompanyId AND IsActive=1`);
       if (!urun.recordset[0]) throw new Error('Ürün bulunamadı, pasif veya seçili şirkete ait değil.');
-      if (urun.recordset[0].Tur === 'Hizmet') throw new Error('Hizmet kartında stok hareketi yapılamaz.');
+      if (['Hizmet', 'Fason'].includes(urun.recordset[0].Tur)) throw new Error('Hizmet veya fason kartında stok hareketi yapılamaz.');
 
       const onceki = Number(urun.recordset[0].StokMiktari || 0);
       let sonraki = onceki;

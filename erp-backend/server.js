@@ -86,6 +86,7 @@ app.use((req, res, next) => {
 // yapılacaklar listesine eklenmeli).
 app.use('/uploads', legacyAuthGate, express.static(UPLOAD_ROOT));
 require('./core/cariCardRoutes')(app, poolPromise, sql);
+require('./core/urunSevkRoutes')(app, poolPromise, sql);
 
 // Test endpoint
 app.get('/', (req, res) => {

@@ -53,7 +53,7 @@ export default function Ahbrd1301ReceptTemplate({onDone}){
   setSuggestions(suggested);setOutputs(found);
  };
  useEffect(()=>{load().catch(e=>setMessage(e.response?.data?.error||'Ürün kartları alınamadı.'));},[]);
- const options=useMemo(()=>urunler.filter(u=>u.Tur!=='Hizmet').map(u=>({value:u.UrunId,label:u.UrunAdi,sublabel:u.UrunKodu})),[urunler]);
+ const options=useMemo(()=>urunler.filter(u=>!['Hizmet','Fason'].includes(u.Tur)).map(u=>({value:u.UrunId,label:u.UrunAdi,sublabel:u.UrunKodu})),[urunler]);
  const existing=useMemo(()=>Object.fromEntries(receteler.map(r=>[r.ReceteKodu,r])),[receteler]);
  const choose=async(stage,id)=>{setOutputs(v=>({...v,[stage.key]:id}));setMessage(`${stage.title}: mevcut ürün kartı eşleştirildi.`);};
  const createItems=key=>(RAW[key]||[]).map(([name,qty,unit,note])=>{const p=best(urunler,name);const service=unit==='Hizmet';return {kalemTipi:service?'Hizmet':'Malzeme',hammaddeUrunId:p?.UrunId||null,hammaddeAdi:p?.UrunAdi||name,miktar:qty,girdiMiktari:qty,girdiBirimi:unit,ciktiMiktari:null,ciktiBirimi:unit,verimOrani:100,fireOrani:0,donusumAciklama:note,tedarikciCariId:null,fasonMu:service,hizmetBirimFiyati:0,nakliyeMaliyeti:0,iscilikDakika:0,makineDakika:0,iscilikBirimMaliyeti:0,makineBirimMaliyeti:0,depo:'Merkez Depo',istasyonAdi:note,aciklama:p?`${name} · gerçek ürün kartı eşlendi`:`${name} · ürün kartı daha sonra seçilecek`};});

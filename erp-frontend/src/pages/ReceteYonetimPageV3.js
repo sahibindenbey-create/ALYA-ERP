@@ -20,7 +20,7 @@ export default function ReceteYonetimPage(){
  const load=async()=>{setLoading(true);try{const [u,r,c]=await Promise.all([axios.get(`${API_URL}/urunler`),axios.get(`${API_URL}/recete-yonetim`),axios.get(`${API_URL}/cariler`).catch(()=>({data:[]}))]);setUrunler(u.data||[]);setReceteler(r.data||[]);setCariler(c.data||[]);}catch(e){alert(e.response?.data?.error||'Reçete verileri alınamadı.');}finally{setLoading(false);}};
  useEffect(()=>{load();},[]);
  const reset=()=>{setForm({...emptyForm,receteKodu:`REC-${Date.now().toString().slice(-7)}`});setItems([]);setOperations([]);setSelected(null);setTree(null);setCost(null);setNeed(null);setItem(emptyItem);setOp(emptyOp);setProductionQty(1);};
- const mamulOptions=useMemo(()=>urunler.filter(u=>u.Tur!=='Hizmet').map(u=>({value:u.UrunId,label:u.UrunAdi,sublabel:u.UrunKodu})),[urunler]);
+ const mamulOptions=useMemo(()=>urunler.filter(u=>!['Hizmet','Fason'].includes(u.Tur)).map(u=>({value:u.UrunId,label:u.UrunAdi,sublabel:u.UrunKodu})),[urunler]);
  const productOptions=useMemo(()=>urunler.map(u=>({value:u.UrunId,label:u.UrunAdi,sublabel:u.UrunKodu})),[urunler]);
  const recipeOptions=useMemo(()=>receteler.filter(r=>!form.mamulUrunId||String(r.MamulUrunId)!==String(form.mamulUrunId)).map(r=>({value:r.ReceteId,label:r.ReceteAdi||r.MamulAdi,sublabel:`${r.ReceteKodu} · ${r.MamulAdi}`})),[receteler,form.mamulUrunId]);
  const cariOptions=useMemo(()=>cariler.map(c=>({value:c.CariId,label:c.CariAdi,sublabel:c.CariKodu})),[cariler]);

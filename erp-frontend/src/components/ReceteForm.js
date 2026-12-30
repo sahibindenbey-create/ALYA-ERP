@@ -154,7 +154,7 @@ const ReceteForm = () => {
           <div className="recete-field" style={{ flex: 2 }}>
             <label>Üretilecek Mamul (Ürün) *</label>
             <SearchableSelect
-              options={urunler.filter(u => u.Tur !== "Hizmet").map(u => ({ value: u.UrunId, label: u.UrunAdi, sublabel: u.UrunKodu }))}
+              options={urunler.filter(u => !['Hizmet','Fason'].includes(u.Tur)).map(u => ({ value: u.UrunId, label: u.UrunAdi, sublabel: u.UrunKodu }))}
               value={form.mamulUrunId}
               onChange={handleMamulSecim}
               placeholder="Mamul ürün seçin..."

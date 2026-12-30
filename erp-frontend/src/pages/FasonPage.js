@@ -121,7 +121,7 @@ const FasonPage = () => {
           <div className="fason-field">
             <label>Gönderilecek Ürün *</label>
             <SearchableSelect
-              options={urunler.filter(u => u.Tur !== "Hizmet").map(u => ({ value: u.UrunId, label: u.UrunAdi, sublabel: u.UrunKodu }))}
+              options={urunler.filter(u => !['Hizmet','Fason'].includes(u.Tur)).map(u => ({ value: u.UrunId, label: u.UrunAdi, sublabel: u.UrunKodu }))}
               value={urunler.find(u => u.UrunKodu === form.urunKodu)?.UrunId || ""}
               onChange={handleUrunSecim}
               placeholder="Ürün seçin..."
