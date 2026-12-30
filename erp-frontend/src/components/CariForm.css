@@ -248,3 +248,20 @@ input:focus { border-color: #3f51b5; outline: none; }
 .evrak-serbest-item a { flex: 1; font-size: 0.82rem; color: #2563eb; text-decoration: none; word-break: break-all; }
 .evrak-serbest-item a:hover { text-decoration: underline; }
 .evrak-tarih { font-size: 0.72rem; color: #94a3b8; white-space: nowrap; }
+
+/* Yenilenen cari ekranı: sade, sık ve kaydet çubuğu hep görünür */
+.cari-master-container { font-family: inherit; padding: 16px; }
+.cari-master-container .dashboard-summary { gap: 10px; margin-bottom: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.cari-master-container .summary-card { padding: 10px 14px; border: 1px solid #dbe2ea; border-radius: 8px; box-shadow: none; }
+.cari-master-container .summary-label { text-transform: none; font-size: .8rem; }
+.cari-master-container .summary-value { font-size: 1.3rem; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.cari-master-container .search-wrapper { border-radius: 8px; box-shadow: none; padding: 9px 14px; }
+.cari-master-container .search-wrapper:focus-within { border-color: #1668dc; box-shadow: 0 0 0 3px rgba(22,104,220,.15); }
+.cari-master-container .field input, .cari-master-container .field select, .cari-master-container .field textarea { border-radius: 6px; min-height: 36px; }
+.cari-master-container .cari-footer { position: sticky; bottom: 0; z-index: 5; background: #fff; border-top: 1px solid #dbe2ea; }
+.cari-master-container .modern-table thead th { position: sticky; top: 0; background: #eef2f7; z-index: 2; }
+.cari-master-container .modern-table tbody tr:hover { background: #eef5ff; cursor: pointer; }
+@media (max-width: 700px) {
+  .cari-master-container { padding: 8px; }
+  .cari-master-container .grid-2, .cari-master-container .grid-3 { grid-template-columns: 1fr; }
+}

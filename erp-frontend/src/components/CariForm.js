@@ -204,7 +204,11 @@ const CariForm = ({ mode = "giris" }) => {
     Notlar: formData.notlar
   });
 
+  const [saving, setSaving] = useState(false);
+  const savingRef = React.useRef(false);
+
   const handleSave = async () => {
+    if (savingRef.current) return;
     if (!formData.cariTipi || !formData.cariAdi || !formData.musteriTuru) {
       return alert("Lütfen Cari Türü, Müşteri Türü ve Ünvanı doldurunuz!");
     }
@@ -215,6 +219,8 @@ const CariForm = ({ mode = "giris" }) => {
     );
     if (isDuplicate) return alert(`HATA: ${identityValue} numaralı kayıt zaten mevcut!`);
 
+    savingRef.current = true;
+    setSaving(true);
     try {
       if (editingId) {
         await axios.put(`http://localhost:5000/api/cariler/${editingId}`, buildPayload());
@@ -230,6 +236,9 @@ const CariForm = ({ mode = "giris" }) => {
       console.error("SQL Kayıt Hatası:", error);
       alert("Kayıt sırasında bir hata oluştu:\n" + (error.response?.data?.error || error.response?.data?.detail || error.message));
       console.error("Detay:", error.response?.data || error);
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
     }
   };
 
@@ -469,8 +478,8 @@ const CariForm = ({ mode = "giris" }) => {
               ✏️ Düzenleme modu: {formData.cariKodu}
             </span>
           )}
-          <button className="btn-save" onClick={handleSave}>
-            {editingId ? "Değişiklikleri Kaydet" : "Cariyi Kaydet"}
+          <button className="btn-save" onClick={handleSave} disabled={saving}>
+            {saving ? "Kaydediliyor…" : editingId ? "Değişiklikleri Kaydet" : "Cariyi Kaydet"}
           </button>
           <button
             type="button"
@@ -533,7 +542,7 @@ const CariEkstreModal = ({ cari, onClose }) => {
   useEffect(() => {
     axios.get(`http://localhost:5000/api/cari-ekstre/${cari.CariKodu}`)
       .then(res => setEkstre(res.data))
-      .catch(() => setEkstre({ hareketler: [], toplamBorc: 0, toplamAlacak: 0, bakiye: 0 }))
+      .catch(() => setEkstre(null))
       .finally(() => setLoading(false));
   }, [cari.CariKodu]);
 
@@ -548,7 +557,7 @@ const CariEkstreModal = ({ cari, onClose }) => {
           <button onClick={onClose}>✕</button>
         </div>
 
-        {loading ? <p style={{ padding: 20 }}>Yükleniyor...</p> : (
+        {loading ? <p style={{ padding: 20 }}>Yükleniyor...</p> : !ekstre ? <p style={{ padding: 20 }}>Ekstre alınamadı. Sunucuyu kontrol edip pencereyi yeniden açın.</p> : (
           <>
             <div className="cari-ekstre-summary">
               <div><label>Toplam Borç (Cari'nin bize borcu)</label><div className="green">{ekstre.toplamBorc.toLocaleString()} ₺</div></div>
