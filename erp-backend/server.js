@@ -85,6 +85,7 @@ app.use((req, res, next) => {
 // CompanyId'sinin req.companyId ile eşleştiği ayrıca doğrulanmalı - ileride
 // yapılacaklar listesine eklenmeli).
 app.use('/uploads', legacyAuthGate, express.static(UPLOAD_ROOT));
+require('./core/cariCardRoutes')(app, poolPromise, sql);
 
 // Test endpoint
 app.get('/', (req, res) => {

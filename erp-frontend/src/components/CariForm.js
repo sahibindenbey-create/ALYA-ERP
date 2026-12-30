@@ -7,6 +7,8 @@ import ExportToolbar from "./ExportToolbar";
 import CariEvrakYonetimi, { evrakYukle } from "./CariEvrakYonetimi";
 import PostaKoduSecici from "./PostaKoduSecici";
 import YetkiliAlanlari from "./YetkiliAlanlari";
+import CariKartSekmeleri, { SEKMELER } from "./CariKartSekmeleri";
+import AdresHarita from "./AdresHarita";
 import { adSoyadAyir, cepTemizle, yetkiliHatalari } from "./yetkiliKurallari";
 import "./CariForm.css";
 
@@ -214,6 +216,7 @@ const CariForm = ({ mode = "giris" }) => {
 
   const [saving, setSaving] = useState(false);
   const [bekleyenEvrak, setBekleyenEvrak] = useState([]);
+  const [sekme, setSekme] = useState("bilgiler");
   const savingRef = React.useRef(false);
 
   const handleSave = async () => {
@@ -346,7 +349,11 @@ const CariForm = ({ mode = "giris" }) => {
           </div>
         </div>
 
-        <div className="cari-body">
+        <div className="cari-sekmeler" role="tablist">
+          {SEKMELER.map(([k, ad]) => <button type="button" role="tab" aria-selected={sekme === k} key={k} onClick={() => setSekme(k)}>{ad}</button>)}
+        </div>
+        <div className="cari-body" data-sekme={sekme}>
+          <CariKartSekmeleri key={editingId || "yeni"} cariId={editingId} sekme={sekme} />
           <section className="form-section">
             <h3 className="section-title">Kimlik Bilgileri</h3>
             <div className="grid-2">
@@ -417,8 +424,12 @@ const CariForm = ({ mode = "giris" }) => {
             </div>
           </section>
 
-          <section className="form-section">
+          <section className="form-section sek-adres">
             <h3 className="section-title">Adres Bilgileri</h3>
+            {["fatura", "sevkiyat"].map((t) => sekme === "adresler" && (
+              <AdresHarita key={t} baslik={t === "fatura" ? "Fatura adresi" : "Sevkiyat adresi"}
+                adres={formData[`${t}Il`] && [formData[`${t}Adres`], formData[`${t}Ilce`], formData[`${t}Il`]].filter(Boolean).join(", ")} />
+            ))}
             <div className="grid-2">
               <select name="faturaIl" value={formData.faturaIl} onChange={handleChange}>
                 <option value="">Fatura İli</option>
@@ -481,7 +492,7 @@ const CariForm = ({ mode = "giris" }) => {
             </div>
           </section>
 
-          <section className="form-section">
+          <section className="form-section sek-not">
             <h3 className="section-title">İletişim ve Notlar</h3>
             <div className="grid-2">
               <div className="field">

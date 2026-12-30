@@ -335,3 +335,20 @@ input:focus { border-color: #3f51b5; outline: none; }
 .cari-master-container .cari-tablo th:last-child, .cari-master-container .cari-tablo td:last-child { text-align: right !important; white-space: nowrap; width: 1%; }
 .cari-master-container .cari-tablo td button { min-height: 28px; padding: 3px 10px; font-size: .8rem; }
 @media (max-width: 700px) { .cari-master-container .evrak-slot-header { flex-basis: 100%; } .cari-master-container .cari-list-section { overflow-x: auto; } }
+
+/* Cari kartı sekmeleri */
+.cari-master-container .cari-sekmeler { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 24px; border-bottom: 1px solid #dbe2ea; }
+.cari-master-container .cari-sekmeler button { border: 0; border-bottom: 3px solid transparent; background: none; padding: 10px 14px; font-weight: 600; color: #52616f; }
+.cari-master-container .cari-sekmeler button[aria-selected="true"] { color: #1668dc; border-bottom-color: #1668dc; }
+.cari-master-container [data-sekme="bilgiler"] > .form-section:is(.sek-adres, .sek-not),
+.cari-master-container [data-sekme="adresler"] > .form-section:not(.sek-adres),
+.cari-master-container [data-sekme="notlar"] > .form-section:not(.sek-not),
+.cari-master-container :is([data-sekme="islemler"], [data-sekme="bankalar"]) > .form-section:not(.sek-kart) { display: none; }
+.cari-master-container .kart-bolum { margin-bottom: 16px; }
+.cari-master-container .kart-bolum h4 { margin: 0 0 6px; font-size: .9rem; }
+.cari-master-container .kart-satir { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cari-master-container .kart-satir input { flex: 1 1 150px; width: auto !important; }
+.cari-master-container .kart-kayit { display: flex; justify-content: space-between; gap: 8px; padding: 6px 2px; border-bottom: 1px solid #e6ebf1; font-size: .86rem; }
+.cari-master-container .gecikme { padding: 10px 12px; border-radius: 6px; background: #eaf6ec; margin-bottom: 14px; }
+.cari-master-container .gecikme.var { background: #fdecec; color: #8f1f1f; }
+.cari-master-container .harita iframe { width: 100%; height: 240px; border: 1px solid #dbe2ea; border-radius: 8px; margin: 6px 0; }
