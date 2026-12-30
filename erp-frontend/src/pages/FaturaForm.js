@@ -27,12 +27,14 @@ const FaturaForm = ({ defaultYon, mode = "tam" }) => {
 
   const fetchAll = async () => {
     setLoading(true);
+    setLoadError(false);
+    const failed = () => { setLoadError(true); return []; };
     try {
       const [c, u, f, i] = await Promise.all([
-        axios.get(`${API_URL}/cariler`).then(r => r.data).catch(() => []),
-        axios.get(`${API_URL}/urunler`).then(r => r.data).catch(() => []),
-        axios.get(`${API_URL}/faturalar`).then(r => r.data).catch(() => []),
-        axios.get(`${API_URL}/irsaliyeler`).then(r => r.data).catch(() => []),
+        axios.get(`${API_URL}/cariler`).then(r => r.data).catch(failed),
+        axios.get(`${API_URL}/urunler`).then(r => r.data).catch(failed),
+        axios.get(`${API_URL}/faturalar`).then(r => r.data).catch(failed),
+        axios.get(`${API_URL}/irsaliyeler`).then(r => r.data).catch(failed),
       ]);
       setCariler(c); setUrunler(u); setFaturalar(f); setIrsaliyeler(i);
     } catch (err) {
@@ -71,6 +73,9 @@ const FaturaForm = ({ defaultYon, mode = "tam" }) => {
       alert("İrsaliye bilgileri ve ürün satırları faturaya aktarıldı. Kontrol edip kaydedebilirsin.");
     } catch (err) {
       alert("İrsaliye taslağı alınırken hata oluştu: " + (err.response?.data?.error || err.message));
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
     }
   };
 
@@ -98,9 +103,16 @@ const FaturaForm = ({ defaultYon, mode = "tam" }) => {
   const kdvToplam = items.reduce((a, b) => a + b.kdvTutari, 0);
   const genelToplam = araToplam + kdvToplam;
 
+  const [saving, setSaving] = useState(false);
+  const savingRef = React.useRef(false);
+  const [loadError, setLoadError] = useState(false);
+
   const handleKaydet = async () => {
+    if (savingRef.current) return;
     if (!form.cariAdi) return alert("Lütfen bir cari seçin.");
     if (items.length === 0) return alert("En az bir ürün satırı eklemelisiniz.");
+    savingRef.current = true;
+    setSaving(true);
     try {
       await axios.post(`${API_URL}/faturalar`, { form, items });
       alert("Fatura kaydedildi.");
@@ -232,7 +244,8 @@ const FaturaForm = ({ defaultYon, mode = "tam" }) => {
             <div>KDV Toplam: <strong>{kdvToplam.toLocaleString()} ₺</strong></div>
             <div className="fat-genel-toplam">Genel Toplam: <span>{genelToplam.toLocaleString()} ₺</span></div>
           </div>
-          <button className="fat-btn-save" onClick={handleKaydet}>Faturayı Kaydet</button>
+          {loadError && <p role="alert" className="fat-load-error">Bazı veriler alınamadı, listeler eksik olabilir. <button type="button" onClick={fetchAll}>Yeniden dene</button></p>}
+          <button className="fat-btn-save" onClick={handleKaydet} disabled={saving}>{saving ? "Kaydediliyor…" : "Faturayı Kaydet"}</button>
         </div>
       </div>
       )}
