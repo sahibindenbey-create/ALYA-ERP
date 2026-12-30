@@ -434,10 +434,10 @@ const CariForm = ({ mode = "giris" }) => {
               <input name="faturaPostaKodu" value={formData.faturaPostaKodu} onChange={handleChange} placeholder="Posta Kodu" maxLength={10} />
             </div>
             <textarea name="faturaAdresDetay" value={formData.faturaAdresDetay} onChange={handleChange} placeholder="Fatura Adresi..." className="mt-10" />
-            <div className="copy-option" onClick={() => setAyniAdres(!ayniAdres)}>
-              <input type="checkbox" checked={ayniAdres} readOnly />
-              <label>Sevkiyat adresi aynı</label>
-            </div>
+            <label className="ayni-adres">
+              <input type="checkbox" checked={ayniAdres} onChange={(e) => setAyniAdres(e.target.checked)} />
+              <span>Sevkiyat adresi fatura adresiyle aynı</span>
+            </label>
             {!ayniAdres && (
               <div className="address-sub-card">
                 <div className="grid-2">
@@ -529,7 +529,7 @@ const CariForm = ({ mode = "giris" }) => {
             ]}
             filename="cari-listesi"
           />
-          <table className="modern-table">
+          <table className="modern-table cari-tablo">
             <thead>
               <tr><th>Kod</th><th>Ünvan</th><th>TC/Vergi</th><th>Tür</th><th>İşlem</th></tr>
             </thead>

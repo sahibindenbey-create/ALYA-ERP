@@ -303,3 +303,35 @@ input:focus { border-color: #3f51b5; outline: none; }
 .cari-master-container .tc-bilinmiyor { margin-top: 4px; padding: 0; border: 0; background: none; color: #1668dc; font-size: .8rem; text-decoration: underline; }
 .cari-master-container .cari-footer { padding-top: 8px; padding-bottom: 8px; }
 .cari-master-container .cari-footer button { min-height: 36px; padding: 6px 18px; font-size: .95rem; }
+
+/* Sevkiyat adresi onayı */
+.cari-master-container .ayni-adres { display: inline-flex; align-items: center; gap: 8px; justify-self: start; width: fit-content; font-size: .88rem; color: #1c2733; cursor: pointer; }
+.cari-master-container .ayni-adres input { width: 16px; height: 16px; margin: 0; accent-color: #1668dc; }
+.cari-master-container .address-sub-card { padding: 12px; margin-top: 0; }
+.cari-master-container .posta-satir { margin-top: 8px; }
+
+/* Evrak arşivi: her tür tek satır */
+.cari-master-container .hidden-file-input { display: none !important; }
+.cari-master-container .evrak-grid { display: block; border: 1px solid #dbe2ea; border-radius: 8px; }
+.cari-master-container .evrak-slot { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border: 0; border-radius: 0; background: none; }
+.cari-master-container .evrak-slot + .evrak-slot { border-top: 1px solid #e6ebf1; }
+.cari-master-container .evrak-slot-header { flex: 0 0 190px; }
+.cari-master-container .evrak-slot > input { flex: 0 1 220px; width: auto !important; }
+.cari-master-container .evrak-slot-dosya { background: #eef2f7; border-radius: 6px; padding: 3px 8px; font-size: .82rem; }
+.cari-master-container .evrak-slot-dosya button { min-height: 0; padding: 2px 6px; font-size: .8rem; }
+.cari-master-container .evrak-upload-label { margin-left: auto; padding: 5px 12px; background: #fff; color: #1668dc; border: 1px solid #1668dc; border-radius: 6px; font-size: .82rem; cursor: pointer; }
+.cari-master-container .evrak-upload-label:hover { background: #eef5ff; }
+
+/* Cari listesi */
+.cari-master-container .top-search-section, .cari-master-container .dashboard-summary { margin-bottom: 10px; }
+.cari-master-container .search-wrapper { padding: 4px 12px; }
+.cari-master-container .search-wrapper input { height: 34px; }
+.cari-master-container .cari-tablo { overflow: visible; border: 1px solid #dbe2ea; font-size: .88rem; }
+.cari-master-container .cari-tablo th { padding: 8px 12px !important; text-align: left !important; text-transform: none !important; letter-spacing: 0 !important; font-size: .8rem !important; color: #465463 !important; white-space: nowrap; }
+.cari-master-container .cari-tablo td { padding: 6px 12px !important; text-align: left !important; height: auto !important; font-variant-numeric: tabular-nums; border-bottom: 1px solid #e6ebf1; }
+.cari-master-container .cari-tablo tbody tr:nth-child(even) { background: #f8fafc; }
+.cari-master-container .cari-tablo tbody tr:hover { background: #eef5ff; }
+.cari-master-container .cari-tablo td:first-child { white-space: nowrap; }
+.cari-master-container .cari-tablo th:last-child, .cari-master-container .cari-tablo td:last-child { text-align: right !important; white-space: nowrap; width: 1%; }
+.cari-master-container .cari-tablo td button { min-height: 28px; padding: 3px 10px; font-size: .8rem; }
+@media (max-width: 700px) { .cari-master-container .evrak-slot-header { flex-basis: 100%; } .cari-master-container .cari-list-section { overflow-x: auto; } }
