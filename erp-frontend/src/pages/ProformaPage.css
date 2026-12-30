@@ -1,0 +1,19 @@
+.pf{padding:16px}
+.pf-arac{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pf-arac>*{padding:7px 14px;border:1px solid #c6d0da;border-radius:6px;background:#fff;color:#1c2733}
+.pf-belge{max-width:800px;margin:auto;background:#fff;color:#111;padding:32px;border:1px solid #dbe2ea;font-size:13px;overflow-x:auto}
+.pf-belge header{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid #111;padding-bottom:10px}
+.pf-belge h1{font-size:22px;margin:0}
+.pf-taraflar{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:16px 0}
+.pf-satici{width:100%;box-sizing:border-box;font:inherit;border:1px dashed #aaa;padding:6px}
+.pf-satici-baski{display:none;white-space:pre-wrap}
+.pf-belge table{width:100%;border-collapse:collapse}
+.pf-belge th,.pf-belge td{border-bottom:1px solid #ddd;padding:6px;text-align:left}
+.pf-toplam{text-align:right;margin:14px 0;line-height:1.7}
+@media print{
+  body *{visibility:hidden}
+  .pf-belge,.pf-belge *{visibility:visible}
+  .pf-belge{position:absolute;left:0;top:0;width:100%;max-width:none;border:0;padding:0}
+  .pf-satici{display:none}
+  .pf-satici-baski{display:block}
+}

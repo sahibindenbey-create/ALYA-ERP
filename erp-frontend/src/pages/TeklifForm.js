@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import SearchableSelect from "../components/SearchableSelect";
@@ -11,7 +12,7 @@ const DURUMLAR = ["Taslak", "Gönderildi", "Kabul Edildi", "Reddedildi", "Süres
 const emptyForm = {
   teklifKodu: "", yon: "Satış", cariId: "", cariKodu: "", cariAdi: "",
   teklifTarihi: new Date().toISOString().split("T")[0], gecerlilikTarihi: "",
-  odemeSekli: "", teslimatSuresi: "", notlar: "", durum: "Taslak"
+  odemeSekli: "", teslimatSuresi: "", notlar: "", durum: "Taslak", paraBirimi: "TRY"
 };
 const emptyEntry = { urunId: "", urunKodu: "", urunAdi: "", miktar: "1", birim: "Adet", birimFiyat: "", iskonto: "0", kdvOrani: "20" };
 
@@ -175,6 +176,7 @@ const TeklifForm = ({ defaultYon, mode = "tam" }) => {
         </div>
 
         <div className="fat-grid">
+          <div className="fat-field"><label>Para Birimi (fiyatları bu birimde girin)</label><select value={form.paraBirimi} onChange={e => setForm({ ...form, paraBirimi: e.target.value })}><option value="TRY">TL</option><option value="USD">USD</option><option value="EUR">EUR</option></select></div>
           <div className="fat-field"><label>Ödeme Şekli</label><input value={form.odemeSekli} onChange={e => setForm({ ...form, odemeSekli: e.target.value })} placeholder="Örn: Peşin, 30 gün vade" /></div>
           <div className="fat-field" style={{ flex: 2 }}><label>Teslimat Süresi</label><input value={form.teslimatSuresi} onChange={e => setForm({ ...form, teslimatSuresi: e.target.value })} placeholder="Örn: Siparişten sonra 15 iş günü" /></div>
         </div>
@@ -211,10 +213,10 @@ const TeklifForm = ({ defaultYon, mode = "tam" }) => {
               <tr key={it.id}>
                 <td>{it.urunAdi}</td>
                 <td>{it.miktar} {it.birim}</td>
-                <td>{Number(it.birimFiyat).toLocaleString()} ₺</td>
+                <td>{Number(it.birimFiyat).toLocaleString()} {form.paraBirimi === "TRY" ? "₺" : form.paraBirimi}</td>
                 <td>%{it.iskonto}</td>
                 <td>%{it.kdvOrani}</td>
-                <td style={{ fontWeight: 700 }}>{it.satirToplam.toLocaleString()} ₺</td>
+                <td style={{ fontWeight: 700 }}>{it.satirToplam.toLocaleString()} {form.paraBirimi === "TRY" ? "₺" : form.paraBirimi}</td>
                 <td><button className="fat-btn-del-sm" onClick={() => satirSil(it.id)}>Sil</button></td>
               </tr>
             ))}
@@ -224,9 +226,9 @@ const TeklifForm = ({ defaultYon, mode = "tam" }) => {
 
         <div className="fat-form-footer">
           <div className="fat-totals">
-            <div>Ara Toplam: <strong>{araToplam.toLocaleString()} ₺</strong></div>
-            <div>KDV Toplam: <strong>{kdvToplam.toLocaleString()} ₺</strong></div>
-            <div className="fat-genel-toplam">Genel Toplam: <span>{genelToplam.toLocaleString()} ₺</span></div>
+            <div>Ara Toplam: <strong>{araToplam.toLocaleString()} {form.paraBirimi === "TRY" ? "₺" : form.paraBirimi}</strong></div>
+            <div>KDV Toplam: <strong>{kdvToplam.toLocaleString()} {form.paraBirimi === "TRY" ? "₺" : form.paraBirimi}</strong></div>
+            <div className="fat-genel-toplam">Genel Toplam: <span>{genelToplam.toLocaleString()} {form.paraBirimi === "TRY" ? "₺" : form.paraBirimi}</span></div>
           </div>
           <button className="fat-btn-save" onClick={handleKaydet}>Teklifi Kaydet</button>
         </div>
@@ -277,7 +279,7 @@ const TeklifForm = ({ defaultYon, mode = "tam" }) => {
                       {t.GecerlilikTarihi ? new Date(t.GecerlilikTarihi).toLocaleDateString("tr-TR") : "—"}
                       {gc && <div className={`teklif-sure-badge ${gc.tip}`}>{gc.metin}</div>}
                     </td>
-                    <td style={{ fontWeight: 700 }}>{Number(t.GenelToplam || 0).toLocaleString()} ₺</td>
+                    <td style={{ fontWeight: 700 }}>{Number(t.GenelToplam || 0).toLocaleString()} {!t.ParaBirimi || t.ParaBirimi === "TRY" ? "₺" : t.ParaBirimi}</td>
                     <td>
                       <select value={t.Durum} onChange={e => handleDurumDegis(t.TeklifId, e.target.value)} className="fat-durum-select">
                         {DURUMLAR.map(d => <option key={d} value={d}>{d}</option>)}
@@ -288,6 +290,7 @@ const TeklifForm = ({ defaultYon, mode = "tam" }) => {
                       {t.Durum === "Kabul Edildi" && !t.DonusturulenSiparisId && (
                         <button className="fat-btn-add" onClick={() => handleSipariseDonustur(t.TeklifId)} style={{ marginRight: 6 }}>Siparişe Dönüştür</button>
                       )}
+                      <Link className="fat-btn-add" style={{ marginRight: 6 }} to={`/dashboard/teklif/proforma/${t.TeklifId}`}>Proforma</Link>
                       <button className="fat-btn-del-sm" onClick={() => handleSil(t.TeklifId)}>Sil</button>
                     </td>
                   </tr>
