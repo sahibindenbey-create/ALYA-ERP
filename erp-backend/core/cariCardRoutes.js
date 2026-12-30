@@ -22,7 +22,7 @@ module.exports = function (app, poolPromise, sql) {
       const geciken = await run(req, [id(req.params.cariId)],
         `SELECT f.FaturaKodu, f.VadeTarihi, f.GenelToplam, DATEDIFF(DAY, f.VadeTarihi, GETDATE()) AS Gun
          FROM Faturalar f JOIN CariListesi c ON c.CariKodu = f.CariKodu
-         WHERE c.CompanyId=@CompanyId AND f.CompanyId=@CompanyId AND c.CariId=@CariId AND f.IsActive=1 AND f.Durum IN (N'Bekliyor', N'Gecikti')
+         WHERE c.CompanyId=@CompanyId AND f.CompanyId=@CompanyId AND c.CariId=@CariId AND f.Yon=N'Satış' AND f.IsActive=1 AND f.Durum IN (N'Bekliyor', N'Gecikti')
            AND f.VadeTarihi < CAST(GETDATE() AS DATE) ORDER BY f.VadeTarihi;`);
       res.json({ kayitlar: kayit.recordset, geciken: geciken.recordset });
     } catch (e) { fail(res, e); }
