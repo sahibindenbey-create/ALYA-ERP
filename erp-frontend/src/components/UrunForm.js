@@ -15,7 +15,7 @@ const emptyForm = {
   barkod: "", gtipNo: "", mensei: ""
 };
 
-const KATEGORILER_URUN = ["Mobilya", "Hammadde", "Elektronik", "Kırtasiye", "Diğer"];
+const KATEGORILER_URUN = ["Hammadde", "Yarı Mamul", "Mamul", "Demirbaş", "Bağlantı Elemanı", "Makine Parçası", "Ambalaj Malzemesi", "Diğer"];
 const KATEGORILER_HIZMET = ["Danışmanlık", "Montaj", "Nakliye", "Bakım-Onarım", "Kurulum", "Diğer"];
 const BIRIMLER = ["Adet", "Kg", "Gram", "Lt", "Metre", "Kutu", "Koli", "Saat", "Gün", "Proje"];
 const PARA_BIRIMLERI = ["TL", "USD", "EUR"];
@@ -186,7 +186,7 @@ const UrunForm = ({ mode = "giris" }) => {
           <div className="urun-grid">
             <div className="urun-field"><label>{formData.tur} Kodu</label><input value={formData.urunKodu} onChange={e => handleChange("urunKodu", e.target.value)} readOnly={!!editingId} /></div>
             <div className="urun-field"><label>{formData.tur} Adı *</label><input value={formData.urunAdi} onChange={e => handleChange("urunAdi", e.target.value)} placeholder={formData.tur === "Hizmet" ? "Örn: Montaj Hizmeti" : "Örn: Ofis Sandalyesi"} /></div>
-            <div className="urun-field"><label>Kategori</label><select value={formData.kategori} onChange={e => handleChange("kategori", e.target.value)}><option value="">Seçiniz</option>{(formData.tur === "Hizmet" ? KATEGORILER_HIZMET : KATEGORILER_URUN).map(k => <option key={k} value={k}>{k}</option>)}</select></div>
+            <div className="urun-field"><label>Kategori</label><select value={formData.kategori} onChange={e => handleChange("kategori", e.target.value)}><option value="">Seçiniz</option>{[...new Set([...(formData.tur === "Hizmet" ? KATEGORILER_HIZMET : KATEGORILER_URUN), formData.kategori].filter(Boolean))].map(k => <option key={k} value={k}>{k}</option>)}</select></div>
             <div className="urun-field"><label>Birim</label><select value={formData.birim} onChange={e => handleChange("birim", e.target.value)}>{BIRIMLER.map(b => <option key={b} value={b}>{b}</option>)}</select></div>
             {formData.tur === "Ürün" && (<>
               <div className="urun-field"><label>Stok Miktarı {editingId ? "(stok panelinden yönetilir)" : ""}</label><input type="number" value={formData.stokMiktari} onChange={e => handleChange("stokMiktari", e.target.value)} readOnly={!!editingId} /></div>
