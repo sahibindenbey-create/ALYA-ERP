@@ -6,6 +6,8 @@ import * as LocationSource from "../data/turkiyeIlIlce";
 import ExportToolbar from "./ExportToolbar";
 import CariEvrakYonetimi, { evrakYukle } from "./CariEvrakYonetimi";
 import PostaKoduSecici from "./PostaKoduSecici";
+import YetkiliAlanlari from "./YetkiliAlanlari";
+import { adSoyadAyir, cepTemizle, yetkiliHatalari } from "./yetkiliKurallari";
 import "./CariForm.css";
 
 const CariForm = ({ mode = "giris" }) => {
@@ -19,8 +21,8 @@ const CariForm = ({ mode = "giris" }) => {
     cariKodu: "", cariTipi: "", musteriTuru: "", cariAdi: "", segment: "",
     vergiDairesi: "", vergiNo: "", tcNo: "", faturaIl: "", faturaIlce: "",
     faturaAdresDetay: "", faturaPostaKodu: "", sevkiyatIl: "", sevkiyatIlce: "", sevkiyatAdresDetay: "", sevkiyatPostaKodu: "",
-    yetkili1Ad: "", yetkili1Gorev: "", yetkili1Cep: "", yetkili1Mail: "",
-    yetkili2Ad: "", yetkili2Gorev: "", yetkili2Cep: "", yetkili2Mail: "",
+    yetkili1Isim: "", yetkili1Soyisim: "", yetkili1Gorev: "", yetkili1Cep: "", yetkili1Mail: "",
+    yetkili2Isim: "", yetkili2Soyisim: "", yetkili2Gorev: "", yetkili2Cep: "", yetkili2Mail: "",
     dosyalar: [], riskLimiti: "0", vadeGunu: "0", paraBirimi: "TL",
     iletisim: "", notlar: ""
   });
@@ -39,8 +41,8 @@ const CariForm = ({ mode = "giris" }) => {
     cariKodu: "", cariTipi: "", musteriTuru: "", cariAdi: "", segment: "",
     vergiDairesi: "", vergiNo: "", tcNo: "", faturaIl: "", faturaIlce: "",
     faturaAdresDetay: "", faturaPostaKodu: "", sevkiyatIl: "", sevkiyatIlce: "", sevkiyatAdresDetay: "", sevkiyatPostaKodu: "",
-    yetkili1Ad: "", yetkili1Gorev: "", yetkili1Cep: "", yetkili1Mail: "",
-    yetkili2Ad: "", yetkili2Gorev: "", yetkili2Cep: "", yetkili2Mail: "",
+    yetkili1Isim: "", yetkili1Soyisim: "", yetkili1Gorev: "", yetkili1Cep: "", yetkili1Mail: "",
+    yetkili2Isim: "", yetkili2Soyisim: "", yetkili2Gorev: "", yetkili2Cep: "", yetkili2Mail: "",
     dosyalar: [], riskLimiti: "0", vadeGunu: "0", paraBirimi: "TL",
     iletisim: "", notlar: ""
   };
@@ -67,13 +69,15 @@ const CariForm = ({ mode = "giris" }) => {
       sevkiyatIlce: item.SevkiyatIlce || "",
       sevkiyatAdresDetay: item.SevkiyatAdresDetay || "",
       sevkiyatPostaKodu: item.SevkiyatPostaKodu || "",
-      yetkili1Ad: item.Yetkili1Ad || "",
+      yetkili1Isim: adSoyadAyir(item.Yetkili1Ad)[0],
+      yetkili1Soyisim: adSoyadAyir(item.Yetkili1Ad)[1],
       yetkili1Gorev: item.Yetkili1Gorev || "",
-      yetkili1Cep: item.Yetkili1Cep || "",
+      yetkili1Cep: cepTemizle(item.Yetkili1Cep),
       yetkili1Mail: item.Yetkili1Mail || "",
-      yetkili2Ad: item.Yetkili2Ad || "",
+      yetkili2Isim: adSoyadAyir(item.Yetkili2Ad)[0],
+      yetkili2Soyisim: adSoyadAyir(item.Yetkili2Ad)[1],
       yetkili2Gorev: item.Yetkili2Gorev || "",
-      yetkili2Cep: item.Yetkili2Cep || "",
+      yetkili2Cep: cepTemizle(item.Yetkili2Cep),
       yetkili2Mail: item.Yetkili2Mail || "",
       dosyalar: [],
       riskLimiti: String(item.RiskLimiti ?? "0"),
@@ -193,11 +197,11 @@ const CariForm = ({ mode = "giris" }) => {
     SevkiyatIlce: ayniAdres ? formData.faturaIlce : formData.sevkiyatIlce,
     SevkiyatAdresDetay: ayniAdres ? formData.faturaAdresDetay : formData.sevkiyatAdresDetay,
     SevkiyatPostaKodu: ayniAdres ? formData.faturaPostaKodu : formData.sevkiyatPostaKodu,
-    Yetkili1Ad: formData.yetkili1Ad,
+    Yetkili1Ad: `${formData.yetkili1Isim} ${formData.yetkili1Soyisim}`.trim(),
     Yetkili1Gorev: formData.yetkili1Gorev,
     Yetkili1Cep: formData.yetkili1Cep,
     Yetkili1Mail: formData.yetkili1Mail,
-    Yetkili2Ad: formData.yetkili2Ad,
+    Yetkili2Ad: `${formData.yetkili2Isim} ${formData.yetkili2Soyisim}`.trim(),
     Yetkili2Gorev: formData.yetkili2Gorev,
     Yetkili2Cep: formData.yetkili2Cep,
     Yetkili2Mail: formData.yetkili2Mail,
@@ -217,6 +221,9 @@ const CariForm = ({ mode = "giris" }) => {
     if (!formData.cariTipi || !formData.cariAdi || !formData.musteriTuru) {
       return alert("Lütfen Cari Türü, Müşteri Türü ve Ünvanı doldurunuz!");
     }
+    const hatalar = yetkiliHatalari(formData);
+    if (hatalar.length) return alert(hatalar.join("\n"));
+
     const identityValue = formData.musteriTuru === "Gerçek Kişi" ? formData.tcNo : formData.vergiNo;
     const isDuplicate = savedData.some(item =>
       item.CariId !== editingId &&
@@ -448,18 +455,8 @@ const CariForm = ({ mode = "giris" }) => {
           <section className="form-section">
             <h3 className="section-title">Yetkililer</h3>
             <div className="grid-2">
-              <div className="yetkili-box">
-                <label>Yetkili 1</label>
-                <input name="yetkili1Ad" value={formData.yetkili1Ad} onChange={handleChange} placeholder="Ad Soyad" />
-                <input name="yetkili1Cep" value={formData.yetkili1Cep} maxLength={11} onChange={handleChange} placeholder="Cep No" className="mt-5" />
-                <input name="yetkili1Mail" value={formData.yetkili1Mail} onChange={handleChange} placeholder="E-posta" className="mt-5" />
-              </div>
-              <div className="yetkili-box">
-                <label>Yetkili 2</label>
-                <input name="yetkili2Ad" value={formData.yetkili2Ad} onChange={handleChange} placeholder="Ad Soyad" />
-                <input name="yetkili2Cep" value={formData.yetkili2Cep} maxLength={11} onChange={handleChange} placeholder="Cep No" className="mt-5" />
-                <input name="yetkili2Mail" value={formData.yetkili2Mail} onChange={handleChange} placeholder="E-posta" className="mt-5" />
-              </div>
+              <YetkiliAlanlari no={1} form={formData} setForm={setFormData} />
+              <YetkiliAlanlari no={2} form={formData} setForm={setFormData} />
             </div>
           </section>
 
