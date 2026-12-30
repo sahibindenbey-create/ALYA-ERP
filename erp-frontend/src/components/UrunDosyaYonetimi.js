@@ -1,3 +1,4 @@
+import { API_ORIGIN } from "../apiBase";
 import React, { useState, useEffect, useCallback } from "react";
 import axios from "axios";
 
@@ -89,7 +90,7 @@ const UrunDosyaYonetimi = ({ urunId }) => {
         <div className="udy-resim-grid">
           {resimler.map(r => (
             <div className="udy-resim-kart" key={r.DosyaId}>
-              <img src={`http://localhost:5000${r.DosyaYolu}`} alt={r.DosyaAdi} />
+              <img src={`${API_ORIGIN}${r.DosyaYolu}`} alt={r.DosyaAdi} />
               {r.KapakResmi ? (
                 <span className="udy-kapak-badge">Kapak Resmi</span>
               ) : (
@@ -123,7 +124,7 @@ const UrunDosyaYonetimi = ({ urunId }) => {
             {digerDosyalar.map(d => (
               <div className="udy-dosya-item" key={d.DosyaId}>
                 <span className="udy-dosya-tip">{d.Tip}</span>
-                <a href={`http://localhost:5000${d.DosyaYolu}`} target="_blank" rel="noreferrer">📄 {d.Baslik || d.DosyaAdi}</a>
+                <a href={`${API_ORIGIN}${d.DosyaYolu}`} target="_blank" rel="noreferrer">📄 {d.Baslik || d.DosyaAdi}</a>
                 <button type="button" className="evrak-sil-btn" onClick={() => dosyaSil(d.DosyaId)}>Sil</button>
               </div>
             ))}
