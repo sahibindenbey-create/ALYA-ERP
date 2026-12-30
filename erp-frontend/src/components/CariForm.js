@@ -291,7 +291,7 @@ const CariForm = ({ mode = "giris" }) => {
 
   return (
     <div className="cari-master-container">
-      <div className="dashboard-summary">
+      {mode === "liste" && <div className="dashboard-summary">
         <div className="summary-card">
           <span className="summary-label">Toplam Cari</span>
           <span className="summary-value">{savedData.length}</span>
@@ -310,7 +310,7 @@ const CariForm = ({ mode = "giris" }) => {
             {savedData.reduce((acc, curr) => acc + Number(curr.RiskLimiti || 0), 0).toLocaleString()} TL
           </span>
         </div>
-      </div>
+      </div>}
 
       {mode === "liste" && (
       <div className="top-search-section">
@@ -390,6 +390,9 @@ const CariForm = ({ mode = "giris" }) => {
               <div className="field">
                 <label>TC No</label>
                 <input name="tcNo" value={formData.tcNo} maxLength={11} disabled={formData.musteriTuru !== "Gerçek Kişi"} onChange={handleChange} />
+                {formData.musteriTuru === "Gerçek Kişi" && !formData.tcNo && (
+                  <button type="button" className="tc-bilinmiyor" onClick={() => setFormData(f => ({ ...f, tcNo: "11111111111" }))}>TC bilinmiyor (11 tane 1 yaz)</button>
+                )}
               </div>
               <div className="field search-container" ref={dropdownRef}>
                 <label>Vergi Dairesi</label>
@@ -426,8 +429,10 @@ const CariForm = ({ mode = "giris" }) => {
                 {(illerListesi.find(x => x.name === formData.faturaIl)?.districts || []).map(ilce => <option key={ilce} value={ilce}>{ilce}</option>)}
               </select>
             </div>
-            <PostaKoduSecici il={formData.faturaIl} ilce={formData.faturaIlce} onSec={(kod) => setFormData(f => ({ ...f, faturaPostaKodu: kod }))} />
-            <input name="faturaPostaKodu" value={formData.faturaPostaKodu} onChange={handleChange} placeholder="Posta Kodu" maxLength={10} className="mt-10" style={{ maxWidth: 160 }} />
+            <div className="posta-satir">
+              <PostaKoduSecici il={formData.faturaIl} ilce={formData.faturaIlce} onSec={(kod) => setFormData(f => ({ ...f, faturaPostaKodu: kod }))} />
+              <input name="faturaPostaKodu" value={formData.faturaPostaKodu} onChange={handleChange} placeholder="Posta Kodu" maxLength={10} />
+            </div>
             <textarea name="faturaAdresDetay" value={formData.faturaAdresDetay} onChange={handleChange} placeholder="Fatura Adresi..." className="mt-10" />
             <div className="copy-option" onClick={() => setAyniAdres(!ayniAdres)}>
               <input type="checkbox" checked={ayniAdres} readOnly />
@@ -445,8 +450,10 @@ const CariForm = ({ mode = "giris" }) => {
                     {(illerListesi.find(x => x.name === formData.sevkiyatIl)?.districts || []).map(ilce => <option key={ilce} value={ilce}>{ilce}</option>)}
                   </select>
                 </div>
-                <PostaKoduSecici il={formData.sevkiyatIl} ilce={formData.sevkiyatIlce} onSec={(kod) => setFormData(f => ({ ...f, sevkiyatPostaKodu: kod }))} />
-                <input name="sevkiyatPostaKodu" value={formData.sevkiyatPostaKodu} onChange={handleChange} placeholder="Posta Kodu" maxLength={10} className="mt-10" style={{ maxWidth: 160 }} />
+                <div className="posta-satir">
+                  <PostaKoduSecici il={formData.sevkiyatIl} ilce={formData.sevkiyatIlce} onSec={(kod) => setFormData(f => ({ ...f, sevkiyatPostaKodu: kod }))} />
+                  <input name="sevkiyatPostaKodu" value={formData.sevkiyatPostaKodu} onChange={handleChange} placeholder="Posta Kodu" maxLength={10} />
+                </div>
                 <textarea name="sevkiyatAdresDetay" value={formData.sevkiyatAdresDetay} onChange={handleChange} placeholder="Sevkiyat Adresi..." className="mt-10" />
               </div>
             )}

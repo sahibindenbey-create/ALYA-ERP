@@ -292,3 +292,14 @@ input:focus { border-color: #3f51b5; outline: none; }
   .cari-master-container .form-section > * { grid-column: 1; }
   .cari-master-container .form-section > .section-title { grid-row: auto; margin-bottom: 12px; }
 }
+
+/* Ekran görüntüsüne göre sıkılaştırma */
+.cari-master-container .form-section { padding: 14px 0; }
+.cari-master-container .form-section > *:not(.section-title) { margin-top: 0; margin-bottom: 8px; }
+.cari-master-container .form-section input:not([type="checkbox"]):not([type="file"]), .cari-master-container .form-section select { height: 36px; min-height: 36px; padding-top: 4px; padding-bottom: 4px; }
+.cari-master-container .search-container > div:not(.dropdown-list) { min-height: 36px; box-sizing: border-box; padding-top: 6px; padding-bottom: 6px; }
+.cari-master-container .posta-satir { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 8px; }
+.cari-master-container .posta-satir > * { margin: 0; }
+.cari-master-container .tc-bilinmiyor { margin-top: 4px; padding: 0; border: 0; background: none; color: #1668dc; font-size: .8rem; text-decoration: underline; }
+.cari-master-container .cari-footer { padding-top: 8px; padding-bottom: 8px; }
+.cari-master-container .cari-footer button { min-height: 36px; padding: 6px 18px; font-size: .95rem; }
