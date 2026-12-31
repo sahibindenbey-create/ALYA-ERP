@@ -25,6 +25,16 @@ module.exports = function (app, poolPromise, sql) {
     res.json({ bekleyen: bekleyen.recordset.map((s) => ({ ...s, kalemler: kalem.recordset.filter((k) => k.SiparisId === s.SiparisId) })), emirler: emirler.recordset });
   }));
 
+  r.get('/rota', requirePermission('erp.read'), handle(async (req, res) => {
+    const out = await run(req, [], `SELECT TOP(300) s.SiparisId, s.SiparisKodu, s.CariAdi, s.TeslimatTarihi, s.Durum,
+        COALESCE(NULLIF(s.SevkiyatAdres, N''), c.SevkiyatAdresDetay) AS Adres,
+        COALESCE(NULLIF(s.SevkiyatIlce, N''), c.SevkiyatIlce) AS Ilce,
+        COALESCE(NULLIF(s.SevkiyatIl, N''), c.SevkiyatIl) AS Il
+      FROM Siparisler s LEFT JOIN CariListesi c ON c.CompanyId=s.CompanyId AND c.CariKodu=s.CariKodu
+      WHERE s.CompanyId=@CompanyId AND s.OnayDurumu=N'Onaylandı' ORDER BY s.TeslimatTarihi DESC, s.SiparisId DESC;`);
+    res.json(out.recordset);
+  }));
+
   r.post('/:id/karar', requirePermission('erp.approve'), handle(async (req, res) => {
     const onay = req.body?.onay === true;
     const out = await run(req, [['Id', sql.Int, Number(req.params.id)], ['Karar', sql.NVarChar(20), onay ? 'Onaylandı' : 'Reddedildi']],
