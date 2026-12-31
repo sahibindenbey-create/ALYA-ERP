@@ -1,0 +1,12 @@
+.brk-okut{width:100%;box-sizing:border-box;font-size:1.2rem;padding:12px;border:2px solid #1668dc;border-radius:8px}
+.brk-etiket{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff;color:#000;border:1px dashed #c6d0da;width:max-content;max-width:100%;padding:6px;font-size:12px;text-align:center;overflow:hidden}
+.brk-etiket svg{max-width:100%}
+.brk-etiket.kopya{display:none}
+@media print{
+  body *{visibility:hidden}
+  .brk-etiket,.brk-etiket *{visibility:visible}
+  .brk-etiket,.brk-etiket.kopya{display:flex;border:0;padding:0;box-sizing:border-box;break-after:page;position:relative}
+  .brk{padding:0}
+  .brk>:not(.brk-etiket){display:none}
+  .db-sidebar,.db-topbar,aside,header,nav{display:none!important}
+}

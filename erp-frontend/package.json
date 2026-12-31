@@ -14,6 +14,7 @@
     "axios": "^1.13.2",
     "html-entities": "^2.6.0",
     "ipaddr.js": "^2.3.0",
+    "jsbarcode": "^3.12.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-icons": "^5.5.0",
