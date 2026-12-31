@@ -14,3 +14,6 @@
 .fs table{width:100%;border-collapse:collapse;font-size:.86rem}
 .fs th,.fs td{text-align:left;padding:6px 10px;border-bottom:1px solid #e6ebf1}
 .fs tr.secili{background:#eaf6ec;font-weight:600}
+.fs tr.gecikti{background:#fdecec}
+.fs tr.yaklasti{background:#fff5da}
+.fs td input{max-width:150px}

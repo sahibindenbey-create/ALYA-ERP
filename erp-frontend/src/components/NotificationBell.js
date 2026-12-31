@@ -2,9 +2,11 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { useLocation, useNavigate } from "react-router-dom";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
+import { numuneDurumu } from "../pages/numuneDurumu";
 import "./NotificationBell.css";
 
 const GROUPS = [
+  ["numuneler", "Geri alınacak numuneler", "/dashboard/numuneler", (x) => `${x.SiparisKodu} ${x.CariAdi}: ${numuneDurumu(x).metin}`],
   ["kritikStok", "Kritik stok", "/dashboard/urun-stoklar", (x) => `${x.UrunKodu} ${x.UrunAdi}: ${x.StokMiktari} kaldı`],
   ["vadesiGecmisFaturalar", "Vadesi geçen faturalar", "/dashboard/faturalar/liste", (x) => `${x.FaturaKodu} ${x.CariAdi}: ${x.GecikmeGunSayisi} gün gecikti`],
   ["sureBitenTeklifler", "Süresi dolan teklifler", "/dashboard/teklif/liste", (x) => `${x.TeklifKodu} ${x.CariAdi}`],
@@ -15,7 +17,13 @@ export default function NotificationBell() {
   const ref = useRef(null), navigate = useNavigate(), { pathname } = useLocation();
   const load = useCallback(() => {
     setError(false);
-    axios.get("http://localhost:5000/api/bildirimler").then((r) => setData(r.data)).catch(() => setError(true));
+    Promise.all([
+      axios.get("http://localhost:5000/api/bildirimler"),
+      axios.get("http://localhost:5000/api/numune-takip").catch(() => ({ data: [] })),
+    ]).then(([b, n]) => {
+      const numuneler = n.data.filter((x) => numuneDurumu(x).uyari);
+      setData({ ...b.data, numuneler, toplamSayi: (b.data.toplamSayi || 0) + numuneler.length });
+    }).catch(() => setError(true));
   }, []);
   useEffect(() => { setOpen(false); load(); }, [pathname, load]);
   useEffect(() => {
