@@ -87,6 +87,7 @@ app.use((req, res, next) => {
 app.use('/uploads', legacyAuthGate, express.static(UPLOAD_ROOT));
 require('./core/cariCardRoutes')(app, poolPromise, sql);
 require('./core/urunSevkRoutes')(app, poolPromise, sql);
+require('./core/talepRoutes')(app, poolPromise, sql);
 require('./core/siparisOnayRoutes')(app, poolPromise, sql);
 require('./core/fasonSartnameRoutes')(app, poolPromise, sql, UPLOAD_ROOT);
 

@@ -8,7 +8,7 @@ const TEKLIF = [["Fasoncu", "Fasoncu *"], ["BirimFiyat", "Birim fiyat *", "numbe
 const tarih = (d) => (d ? new Date(d).toLocaleDateString("tr-TR") : "—");
 const mesaj = (e) => e.response?.data?.error || "Sunucuya ulaşılamadı.";
 
-function Girdiler({ alanlar, gonder, buton }) {
+export function Girdiler({ alanlar, gonder, buton }) {
   const [v, setV] = useState({});
   const [mesgul, setMesgul] = useState(false);
   const submit = async (e) => {
