@@ -1,7 +1,7 @@
 /* Sipariş, fatura ve stok ekranları için ortak düzen */
 :is(.vba-container, .fat-container, .stok-page) { font-family: inherit; }
 :is(.vba-container, .fat-container, .stok-page) :is(input:not([type="checkbox"]):not([type="radio"]), select) { min-height: 34px; border-radius: 6px; }
-:is(.vba-container, .fat-container, .stok-page) :is(input, select, textarea):focus { border-color: #1668dc; box-shadow: 0 0 0 3px rgba(22,104,220,.15); }
+:is(.vba-container, .fat-container, .stok-page) :is(input, select, textarea):focus { border-color: var(--erp-primary); box-shadow: 0 0 0 3px rgba(22,104,220,.15); }
 :is(.vba-container, .fat-container, .stok-page) table thead th { position: sticky; top: 0; z-index: 2; background: #eef2f7; color: #1c2733; }
 :is(.vba-container, .fat-container, .stok-page) table tbody tr:hover { background: #eef5ff; }
 :is(.vba-container, .fat-container, .stok-page) table td { font-variant-numeric: tabular-nums; }

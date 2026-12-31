@@ -252,13 +252,13 @@ input:focus { border-color: #3f51b5; outline: none; }
 /* Yenilenen cari ekranı: sade, sık ve kaydet çubuğu hep görünür */
 .cari-master-container { font-family: inherit; padding: 16px; }
 .cari-master-container .dashboard-summary { gap: 10px; margin-bottom: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-.cari-master-container .summary-card { padding: 10px 14px; border: 1px solid #dbe2ea; border-radius: 8px; box-shadow: none; }
+.cari-master-container .summary-card { padding: 10px 14px; border: 1px solid var(--erp-border); border-radius: 8px; box-shadow: none; }
 .cari-master-container .summary-label { text-transform: none; font-size: .8rem; }
 .cari-master-container .summary-value { font-size: 1.3rem; margin-top: 2px; font-variant-numeric: tabular-nums; }
 .cari-master-container .search-wrapper { border-radius: 8px; box-shadow: none; padding: 9px 14px; }
-.cari-master-container .search-wrapper:focus-within { border-color: #1668dc; box-shadow: 0 0 0 3px rgba(22,104,220,.15); }
+.cari-master-container .search-wrapper:focus-within { border-color: var(--erp-primary); box-shadow: 0 0 0 3px rgba(22,104,220,.15); }
 .cari-master-container .field input, .cari-master-container .field select, .cari-master-container .field textarea { border-radius: 6px; min-height: 36px; }
-.cari-master-container .cari-footer { position: sticky; bottom: 0; z-index: 5; background: #fff; border-top: 1px solid #dbe2ea; }
+.cari-master-container .cari-footer { position: sticky; bottom: 0; z-index: 5; background: #fff; border-top: 1px solid var(--erp-border); }
 .cari-master-container .modern-table thead th { position: sticky; top: 0; background: #eef2f7; z-index: 2; }
 .cari-master-container .modern-table tbody tr:hover { background: #eef5ff; cursor: pointer; }
 @media (max-width: 700px) {
@@ -267,21 +267,21 @@ input:focus { border-color: #3f51b5; outline: none; }
 }
 
 /* Cari girişi: solda bölüm adı, sağda alanlar */
-.cari-master-container .cari-card { border: 1px solid #dbe2ea; border-radius: 10px; box-shadow: none; overflow: visible; }
-.cari-master-container .cari-header { background: #fff; color: #1c2733; border-bottom: 1px solid #dbe2ea; padding: 16px 24px; flex-wrap: wrap; gap: 12px; }
+.cari-master-container .cari-card { border: 1px solid var(--erp-border); border-radius: 10px; box-shadow: none; overflow: visible; }
+.cari-master-container .cari-header { background: #fff; color: #1c2733; border-bottom: 1px solid var(--erp-border); padding: 16px 24px; flex-wrap: wrap; gap: 12px; }
 .cari-master-container .header-left h2 { font-size: 1.25rem; }
 .cari-master-container .code-display-box { flex-direction: row; gap: 8px; align-items: baseline; background: #eef2f7; border: 0; padding: 4px 10px; margin-top: 6px; }
 .cari-master-container .code-label { color: #52616f; }
 .cari-master-container .code-value { color: #14532d; font-size: 1rem; }
-.cari-master-container .type-select { border: 2px solid #1668dc; border-radius: 6px; padding: 9px 12px; }
+.cari-master-container .type-select { border: 2px solid var(--erp-primary); border-radius: 6px; padding: 9px 12px; }
 .cari-master-container .cari-body { padding: 0 24px; }
 .cari-master-container .form-section { display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: 24px; margin: 0; padding: 22px 0; border-bottom: 1px solid #e6ebf1; }
 .cari-master-container .form-section > * { grid-column: 2; }
 .cari-master-container .form-section > .section-title { grid-column: 1; grid-row: 1 / span 12; border: 0; padding: 0; margin: 0; font-size: 1rem; }
 .cari-master-container .grid-2, .cari-master-container .grid-3 { gap: 12px 16px; }
 .cari-master-container .field label { display: block; font-size: .82rem; font-weight: 600; color: #465463; margin-bottom: 4px; text-transform: none; }
-.cari-master-container .field input, .cari-master-container .field select, .cari-master-container .field textarea, .cari-master-container .form-section select, .cari-master-container .form-section input:not([type="checkbox"]):not([type="file"]) { width: 100%; box-sizing: border-box; border: 1px solid #c6d0da; border-radius: 6px; padding: 8px 10px; background: #fff; }
-.cari-master-container .yetkili-box { border: 1px solid #dbe2ea; border-radius: 8px; padding: 8px 14px 14px; margin: 0; min-width: 0; display: grid; gap: 10px; }
+.cari-master-container .field input, .cari-master-container .field select, .cari-master-container .field textarea, .cari-master-container .form-section select, .cari-master-container .form-section input:not([type="checkbox"]):not([type="file"]) { width: 100%; box-sizing: border-box; border: 1px solid var(--erp-border-strong); border-radius: 6px; padding: 8px 10px; background: #fff; }
+.cari-master-container .yetkili-box { border: 1px solid var(--erp-border); border-radius: 8px; padding: 8px 14px 14px; margin: 0; min-width: 0; display: grid; gap: 10px; }
 .cari-master-container .yetkili-box legend { font-weight: 700; padding: 0 6px; }
 .cari-master-container .yetkili-isim { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .cari-master-container .alan-hata { display: block; color: #a32626; margin-top: 3px; }
@@ -300,33 +300,33 @@ input:focus { border-color: #3f51b5; outline: none; }
 .cari-master-container .search-container > div:not(.dropdown-list) { min-height: 36px; box-sizing: border-box; padding-top: 6px; padding-bottom: 6px; }
 .cari-master-container .posta-satir { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 8px; }
 .cari-master-container .posta-satir > * { margin: 0; }
-.cari-master-container .tc-bilinmiyor { margin-top: 4px; padding: 0; border: 0; background: none; color: #1668dc; font-size: .8rem; text-decoration: underline; }
+.cari-master-container .tc-bilinmiyor { margin-top: 4px; padding: 0; border: 0; background: none; color: var(--erp-primary); font-size: .8rem; text-decoration: underline; }
 .cari-master-container .cari-footer { padding-top: 8px; padding-bottom: 8px; }
 .cari-master-container .cari-footer button { min-height: 36px; padding: 6px 18px; font-size: .95rem; }
 
 /* Sevkiyat adresi onayı */
 .cari-master-container .ayni-adres { display: inline-flex; align-items: center; gap: 8px; justify-self: start; width: fit-content; font-size: .88rem; color: #1c2733; cursor: pointer; }
-.cari-master-container .ayni-adres input { width: 16px; height: 16px; margin: 0; accent-color: #1668dc; }
+.cari-master-container .ayni-adres input { width: 16px; height: 16px; margin: 0; accent-color: var(--erp-primary); }
 .cari-master-container .address-sub-card { padding: 12px; margin-top: 0; }
 .cari-master-container .posta-satir { margin-top: 8px; }
 
 /* Evrak arşivi: her tür tek satır */
 .cari-master-container .hidden-file-input { display: none !important; }
-.cari-master-container .evrak-grid { display: block; border: 1px solid #dbe2ea; border-radius: 8px; }
+.cari-master-container .evrak-grid { display: block; border: 1px solid var(--erp-border); border-radius: 8px; }
 .cari-master-container .evrak-slot { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border: 0; border-radius: 0; background: none; }
 .cari-master-container .evrak-slot + .evrak-slot { border-top: 1px solid #e6ebf1; }
 .cari-master-container .evrak-slot-header { flex: 0 0 190px; }
 .cari-master-container .evrak-slot > input { flex: 0 1 220px; width: auto !important; }
 .cari-master-container .evrak-slot-dosya { background: #eef2f7; border-radius: 6px; padding: 3px 8px; font-size: .82rem; }
 .cari-master-container .evrak-slot-dosya button { min-height: 0; padding: 2px 6px; font-size: .8rem; }
-.cari-master-container .evrak-upload-label { margin-left: auto; padding: 5px 12px; background: #fff; color: #1668dc; border: 1px solid #1668dc; border-radius: 6px; font-size: .82rem; cursor: pointer; }
+.cari-master-container .evrak-upload-label { margin-left: auto; padding: 5px 12px; background: #fff; color: var(--erp-primary); border: 1px solid var(--erp-primary); border-radius: 6px; font-size: .82rem; cursor: pointer; }
 .cari-master-container .evrak-upload-label:hover { background: #eef5ff; }
 
 /* Cari listesi */
 .cari-master-container .top-search-section, .cari-master-container .dashboard-summary { margin-bottom: 10px; }
 .cari-master-container .search-wrapper { padding: 4px 12px; }
 .cari-master-container .search-wrapper input { height: 34px; }
-.cari-master-container .cari-tablo { overflow: visible; border: 1px solid #dbe2ea; font-size: .88rem; }
+.cari-master-container .cari-tablo { overflow: visible; border: 1px solid var(--erp-border); font-size: .88rem; }
 .cari-master-container .cari-tablo th { padding: 8px 12px !important; text-align: left !important; text-transform: none !important; letter-spacing: 0 !important; font-size: .8rem !important; color: #465463 !important; white-space: nowrap; }
 .cari-master-container .cari-tablo td { padding: 6px 12px !important; text-align: left !important; height: auto !important; font-variant-numeric: tabular-nums; border-bottom: 1px solid #e6ebf1; }
 .cari-master-container .cari-tablo tbody tr:nth-child(even) { background: #f8fafc; }
@@ -337,9 +337,9 @@ input:focus { border-color: #3f51b5; outline: none; }
 @media (max-width: 700px) { .cari-master-container .evrak-slot-header { flex-basis: 100%; } .cari-master-container .cari-list-section { overflow-x: auto; } }
 
 /* Cari kartı sekmeleri */
-.cari-master-container .cari-sekmeler { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 24px; border-bottom: 1px solid #dbe2ea; }
+.cari-master-container .cari-sekmeler { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 24px; border-bottom: 1px solid var(--erp-border); }
 .cari-master-container .cari-sekmeler button { border: 0; border-bottom: 3px solid transparent; background: none; padding: 10px 14px; font-weight: 600; color: #52616f; }
-.cari-master-container .cari-sekmeler button[aria-selected="true"] { color: #1668dc; border-bottom-color: #1668dc; }
+.cari-master-container .cari-sekmeler button[aria-selected="true"] { color: var(--erp-primary); border-bottom-color: var(--erp-primary); }
 .cari-master-container [data-sekme="bilgiler"] > .form-section:is(.sek-adres, .sek-not),
 .cari-master-container [data-sekme="adresler"] > .form-section:not(.sek-adres),
 .cari-master-container [data-sekme="notlar"] > .form-section:not(.sek-not),
@@ -351,4 +351,4 @@ input:focus { border-color: #3f51b5; outline: none; }
 .cari-master-container .kart-kayit { display: flex; justify-content: space-between; gap: 8px; padding: 6px 2px; border-bottom: 1px solid #e6ebf1; font-size: .86rem; }
 .cari-master-container .gecikme { padding: 10px 12px; border-radius: 6px; background: #eaf6ec; margin-bottom: 14px; }
 .cari-master-container .gecikme.var { background: #fdecec; color: #8f1f1f; }
-.cari-master-container .harita iframe { width: 100%; height: 240px; border: 1px solid #dbe2ea; border-radius: 8px; margin: 6px 0; }
+.cari-master-container .harita iframe { width: 100%; height: 240px; border: 1px solid var(--erp-border); border-radius: 8px; margin: 6px 0; }

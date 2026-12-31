@@ -1,15 +1,15 @@
 .fs{padding:16px;color:#1c2733}
 .fs header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.fs button{padding:7px 14px;border:1px solid #1668dc;border-radius:6px;background:#fff;color:#1668dc;font-weight:600}
-.fs details{background:#fff;border:1px solid #dbe2ea;border-radius:8px;padding:10px 14px;margin-top:10px;overflow-x:auto}
+.fs button{padding:7px 14px;border:1px solid var(--erp-primary);border-radius:6px;background:#fff;color:var(--erp-primary);font-weight:600}
+.fs details{background:#fff;border:1px solid var(--erp-border);border-radius:8px;padding:10px 14px;margin-top:10px;overflow-x:auto}
 .fs summary{cursor:pointer}
 .fs-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end;margin:12px 0;background:#fff}
 .fs-form label{display:grid;gap:4px;font-size:.82rem;font-weight:600}
 .fs-form .genis{grid-column:1/-1}
-.fs-form :is(input,select,textarea){border:1px solid #c6d0da;border-radius:6px;padding:7px 9px;font:inherit}
+.fs-form :is(input,select,textarea){border:1px solid var(--erp-border-strong);border-radius:6px;padding:7px 9px;font:inherit}
 .fs-resimler{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .fs-resim{display:grid;gap:4px;font-weight:600;font-size:.85rem;cursor:pointer}
-.fs-resim img,.fs-resim span{width:220px;height:160px;object-fit:contain;border:1px dashed #c6d0da;border-radius:8px;display:grid;place-items:center}
+.fs-resim img,.fs-resim span{width:220px;height:160px;object-fit:contain;border:1px dashed var(--erp-border-strong);border-radius:8px;display:grid;place-items:center}
 .fs-resim input{font-size:.75rem;max-width:220px}
 .fs table{width:100%;border-collapse:collapse;font-size:.86rem}
 .fs th,.fs td{text-align:left;padding:6px 10px;border-bottom:1px solid #e6ebf1}

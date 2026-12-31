@@ -253,15 +253,17 @@ function Home({ user, nav }) {
   const [urunler, setUrunler] = useState([]);
   const [siparisler, setSiparisler] = useState([]);
   const [tableSearch, setTableSearch] = useState("");
+  const [loadError, setLoadError] = useState(false);
   const [selectedIds, setSelectedIds] = useState([]);
 
   useEffect(() => {
     let mounted = true;
     setLoading(true);
+    const failed = () => { if (mounted) setLoadError(true); return []; };
     Promise.all([
-      axios.get(`${API_BASE}/cariler`).then((r) => (Array.isArray(r.data) ? r.data : [])).catch(() => []),
-      axios.get(`${API_BASE}/urunler`).then((r) => (Array.isArray(r.data) ? r.data : [])).catch(() => []),
-      axios.get(`${API_BASE}/siparisler`).then((r) => (Array.isArray(r.data) ? r.data : [])).catch(() => []),
+      axios.get(`${API_BASE}/cariler`).then((r) => (Array.isArray(r.data) ? r.data : [])).catch(failed),
+      axios.get(`${API_BASE}/urunler`).then((r) => (Array.isArray(r.data) ? r.data : [])).catch(failed),
+      axios.get(`${API_BASE}/siparisler`).then((r) => (Array.isArray(r.data) ? r.data : [])).catch(failed),
     ]).then(([c, u, s]) => {
       if (!mounted) return;
       setCariler(c);
@@ -297,7 +299,7 @@ function Home({ user, nav }) {
     () =>
       urunler.filter((u) => {
         const stok = Number(u.StokMiktari ?? u.MevcutStok ?? u.Stok ?? NaN);
-        const min = Number(u.KritikStok ?? u.MinStok ?? u.EmniyetStok ?? NaN);
+        const min = Number(u.KritikStokSeviyesi ?? u.KritikStok ?? u.MinStok ?? u.EmniyetStok ?? NaN);
         return !Number.isNaN(stok) && !Number.isNaN(min) && stok <= min;
       }).length,
     [urunler]
@@ -319,7 +321,7 @@ function Home({ user, nav }) {
       ? siparisler
       : siparisler.filter((row) =>
           [
-            row.SiparisNo,
+            row.SiparisKodu,
             row.BelgeNo,
             row.CariUnvan,
             row.CariAdi,
@@ -339,7 +341,7 @@ function Home({ user, nav }) {
   };
 
   const toggleAll = () => {
-    const ids = filteredOrders.map((r, i) => r.Id ?? r.id ?? r.SiparisNo ?? i);
+    const ids = filteredOrders.map((r, i) => r.SiparisId ?? r.SiparisKodu ?? i);
     if (selectedIds.length === ids.length && ids.length > 0) {
       setSelectedIds([]);
     } else {
@@ -347,10 +349,8 @@ function Home({ user, nav }) {
     }
   };
 
-  const onayBekleyenler = useMemo(() => {
-    const list = acikSiparisler.slice(0, 5);
-    return list;
-  }, [acikSiparisler]);
+  const tumOnayBekleyenler = useMemo(() => siparisler.filter((x) => x.OnayDurumu === "Bekliyor"), [siparisler]);
+  const onayBekleyenler = tumOnayBekleyenler.slice(0, 5);
 
   const bugunStr = new Date().toLocaleDateString("tr-TR", {
     day: "2-digit",
@@ -360,6 +360,7 @@ function Home({ user, nav }) {
 
   return (
     <div className="db-home-wrap">
+      {loadError && <p role="alert" style={{ color: "var(--erp-danger)", margin: 0 }}>Bazı veriler alınamadı, sayılar eksik olabilir. Sunucuyu kontrol edip sayfayı yenileyin.</p>}
       {/* ÜST 6'LI KOMPAKT KPI ŞERİDİ */}
       <div className="db-kpi-strip">
         <div className="db-kpi-card" onClick={() => nav("/dashboard/cari-listesi")}>
@@ -400,7 +401,7 @@ function Home({ user, nav }) {
 
         <div className="db-kpi-card" onClick={() => nav("/dashboard/sistem-yonetimi")}>
           <div className="db-kpi-label">Sistem &amp; Bağlantı</div>
-          <div className="db-kpi-value is-success">Aktif</div>
+          <div className={`db-kpi-value ${loadError ? "is-warning" : "is-success"}`}>{loading ? "—" : loadError ? "Sorunlu" : "Aktif"}</div>
           <div className="db-kpi-sub">Hoş geldin, {(user?.name || "Kullanıcı").split(" ")[0]}</div>
         </div>
       </div>
@@ -420,7 +421,7 @@ function Home({ user, nav }) {
             <div className="db-toolbar-left">
               <button
                 className="db-btn db-btn-primary"
-                onClick={() => nav("/dashboard/siparis-listesi")}
+                onClick={() => nav("/dashboard/siparis-giris")}
               >
                 + Yeni Sipariş
               </button>
@@ -481,8 +482,8 @@ function Home({ user, nav }) {
                   </tr>
                 ) : (
                   filteredOrders.map((row, i) => {
-                    const rowId = row.Id ?? row.id ?? row.SiparisNo ?? i;
-                    const docNo = row.SiparisNo || row.BelgeNo || `#${rowId}`;
+                    const rowId = row.SiparisId ?? row.SiparisKodu ?? i;
+                    const docNo = row.SiparisKodu || `#${rowId}`;
                     const customer = row.CariUnvan || row.CariAdi || row.Musteri || "—";
                     const amount = row.GenelToplam ?? row.ToplamTutar ?? row.Tutar;
                     const date = row.SiparisTarihi || row.Tarih || row.CreatedAt;
@@ -532,7 +533,7 @@ function Home({ user, nav }) {
         <section className="db-panel">
           <div className="db-panel-header">
             <h2>Operasyonel Onay Havuzu</h2>
-            <span className="db-panel-count">{onayBekleyenler.length} kayıt</span>
+            <span className="db-panel-count">{tumOnayBekleyenler.length} kayıt</span>
           </div>
           <div className="db-approval-list">
             {loading ? (
@@ -541,11 +542,11 @@ function Home({ user, nav }) {
               <div className="db-empty-cell">Bekleyen onay kaydı yok.</div>
             ) : (
               onayBekleyenler.map((item, i) => {
-                const docNo = item.SiparisNo || item.BelgeNo || `#${item.Id ?? i}`;
+                const docNo = item.SiparisKodu || `#${item.SiparisId ?? i}`;
                 const customer = item.CariUnvan || item.CariAdi || "Sipariş";
                 const amount = item.GenelToplam ?? item.ToplamTutar ?? item.Tutar;
                 return (
-                  <div className="db-approval-item" key={item.Id ?? i}>
+                  <div className="db-approval-item" key={item.SiparisId ?? i}>
                     <div className="db-approval-info">
                       <div className="db-approval-title">Sipariş {docNo}</div>
                       <div className="db-approval-sub">
@@ -555,7 +556,7 @@ function Home({ user, nav }) {
                     </div>
                     <button
                       className="db-btn db-btn-primary db-btn-xs"
-                      onClick={() => nav("/dashboard/siparis-listesi")}
+                      onClick={() => nav("/dashboard/siparis-onay")}
                     >
                       İncele
                     </button>
@@ -572,16 +573,16 @@ function Home({ user, nav }) {
             <h2>Hızlı İşlem Kısayolları</h2>
           </div>
           <div className="db-shortcuts-grid">
-            <button className="db-shortcut-btn" onClick={() => nav("/dashboard/cari-listesi")}>
+            <button className="db-shortcut-btn" onClick={() => nav("/dashboard/cari-giris")}>
               + Cari Kart
             </button>
-            <button className="db-shortcut-btn" onClick={() => nav("/dashboard/siparis-listesi")}>
+            <button className="db-shortcut-btn" onClick={() => nav("/dashboard/siparis-giris")}>
               + Satış Siparişi
             </button>
-            <button className="db-shortcut-btn" onClick={() => nav("/dashboard/urun-stoklar")}>
+            <button className="db-shortcut-btn" onClick={() => nav("/dashboard/urun-giris")}>
               + Stok Kartı
             </button>
-            <button className="db-shortcut-btn" onClick={() => nav("/dashboard/uretim-yurutme")}>
+            <button className="db-shortcut-btn" onClick={() => nav("/dashboard/siparis-onay")}>
               + İş Emri
             </button>
             <button className="db-shortcut-btn" onClick={() => nav("/dashboard/finans")}>
