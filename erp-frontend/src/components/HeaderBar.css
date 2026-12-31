@@ -1,32 +1,57 @@
+/* ==========================================================================
+   ALYA ERP - HeaderBar (Light Corporate / Workcube Style)
+   Mevcut HeaderBar.js ile %100 uyumlu, sadece görsel stil katmanı
+   ========================================================================== */
+
 .header-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #2c3e50;
-  color: white;
+  background: #FFFFFF;
+  color: #0F172A;
   padding: 0 20px;
-  height: 60px;
+  height: 52px;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
+  border-bottom: 1px solid #E2E8F0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  box-sizing: border-box;
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 14px;
 }
 
 .logo {
-  font-weight: bold;
-  font-size: 20px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  color: #0F172A;
 }
 
 .home-icon {
   cursor: pointer;
-  font-size: 20px;
+  font-size: 15px;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.home-icon:hover {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
 }
 
 .header-right {
@@ -36,33 +61,60 @@
 .user-section {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.user-section:hover {
+  background: #F1F5F9;
+  border-color: #E2E8F0;
+}
+
+.user-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.settings-icon {
+  font-size: 15px;
+  line-height: 1;
 }
 
 .user-dropdown {
   position: absolute;
   right: 0;
-  top: 60px;
-  background: white;
-  color: black;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  width: 150px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  top: 44px;
+  background: #FFFFFF;
+  color: #334155;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  width: 160px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  z-index: 1200;
 }
 
 .user-dropdown ul {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 4px;
 }
 
 .user-dropdown li {
-  padding: 10px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  border-radius: 6px;
   cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 .user-dropdown li:hover {
-  background: #f0f0f0;
+  background: #EFF6FF;
+  color: #2563EB;
 }
