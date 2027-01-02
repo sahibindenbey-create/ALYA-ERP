@@ -1,21 +1,214 @@
-.tt-container { font-family: var(--font); color: var(--text-primary); }
+/* ==========================================================================
+   ALYA ERP - Teklif Talepleri Sayfası (Light Corporate / Workcube Standard)
+   TeklifTalepleriPage.js ile %100 uyumlu, sıfır işlev/veri değişikliği
+   ========================================================================== */
 
-.tt-card {
-  background: var(--card-bg);
-  border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
-  padding: 22px;
+.tt-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-height: 100%;
+  padding: 12px 14px;
+  background: var(--erp-bg, #F1F5F9);
+  color: #0F172A;
+  font-family: inherit;
+  box-sizing: border-box;
 }
 
-.tt-header { margin-bottom: 6px; }
-.tt-header h3 { margin: 0; }
-.tt-desc { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 16px; line-height: 1.5; }
+.tt-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  box-shadow: none;
+}
 
-.tt-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-.tt-table th { text-align: left; padding: 10px 8px; color: var(--text-secondary); font-size: 0.7rem; text-transform: uppercase; border-bottom: 1px solid var(--border); }
-.tt-table td { padding: 10px 8px; border-bottom: 1px solid #f1f5f9; }
-.tt-table input, .tt-table select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.82rem; }
+.tt-header {
+  padding: 11px 16px;
+  background: #FAFCFF;
+  border-bottom: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
 
-.tt-btn-edit { background: var(--accent-light); color: var(--accent); border: none; padding: 5px 9px; border-radius: 6px; cursor: pointer; font-size: 0.75rem; font-weight: 600; margin-right: 5px; }
-.tt-btn-del { background: var(--danger-bg); color: var(--danger); border: none; padding: 5px 9px; border-radius: 6px; cursor: pointer; font-size: 0.75rem; font-weight: 600; }
-.tt-btn-cancel { background: #f1f5f9; color: var(--text-secondary); border: none; padding: 5px 9px; border-radius: 6px; cursor: pointer; font-size: 0.75rem; font-weight: 600; margin-right: 5px; }
+.tt-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+}
+
+.tt-desc {
+  margin: 0;
+  padding: 9px 16px;
+  background: #F8FAFC;
+  border-bottom: 1px solid #F1F5F9;
+  color: #64748B;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* ExportToolbar satırı */
+.tt-card > div:not(.tt-header) {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 14px;
+  border-bottom: 1px solid #F1F5F9;
+  background: #FFFFFF;
+}
+
+/* Tablo */
+.tt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.tt-table thead th {
+  text-align: left;
+  padding: 7px 10px;
+  background: #F8FAFC;
+  color: #64748B;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-bottom: 1px solid #E2E8F0;
+  white-space: nowrap;
+}
+
+.tt-table tbody td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #F1F5F9;
+  color: #334155;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-table tbody td strong {
+  color: #0F172A;
+  font-weight: 600;
+}
+
+.tt-table tbody tr:nth-child(even) {
+  background: #FAFCFF;
+}
+
+.tt-table tbody tr:hover {
+  background: #EEF5FF;
+}
+
+.tt-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Satır İçi Düzenleme Alanları */
+.tt-table input,
+.tt-table select {
+  height: 28px;
+  padding: 0 7px;
+  border: 1px solid #CBD5E1;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 11.5px;
+  font-family: inherit;
+  outline: none;
+  margin-right: 4px;
+  box-sizing: border-box;
+}
+
+.tt-table input:focus,
+.tt-table select:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+/* İşlem Sütunu ve Butonlar */
+.tt-table th:last-child,
+.tt-table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tt-btn-edit,
+.tt-btn-del,
+.tt-btn-cancel {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s ease;
+}
+
+.tt-btn-edit {
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1D4ED8;
+  margin-right: 4px;
+}
+
+.tt-btn-edit:hover {
+  background: #DBEAFE;
+}
+
+.tt-btn-del {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #DC2626;
+}
+
+.tt-btn-del:hover {
+  background: #FEE2E2;
+  border-color: #FCA5A5;
+}
+
+.tt-btn-cancel {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #475569;
+  margin-right: 4px;
+}
+
+.tt-btn-cancel:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
+/* Durum Rozetleri */
+.tt-table .erp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tt-table .erp-badge.green {
+  background: #DCFCE7;
+  color: #166534;
+  border: 1px solid #BBF7D0;
+}
+
+.tt-table .erp-badge.red {
+  background: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+
+.tt-table .erp-badge.orange {
+  background: #FFFBEB;
+  color: #B45309;
+  border: 1px solid #FDE68A;
+}

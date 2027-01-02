@@ -1,69 +1,390 @@
+/* ==========================================================================
+   ALYA ERP - Teklif Formu ve Listesi (Light Corporate / Workcube Standard)
+   TeklifForm.js ve FaturaForm.css (.fat-*) ile %100 uyumlu
+   ========================================================================== */
+
+.fat-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-height: 100%;
+  padding: 12px 14px;
+  background: var(--erp-bg, #F1F5F9);
+  color: #0F172A;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+/* Ortak Form & Liste Kartları */
+.fat-form-card,
+.fat-list-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  box-shadow: none;
+}
+
+.fat-list-card {
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fat-list-card h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+/* Yön Seçici (Satış / Alış Teklifi - Yüksek Kontrast) */
+.fat-yon-toggle {
+  display: flex;
+  gap: 6px;
+  background: #F1F5F9;
+  padding: 4px;
+  border-radius: 7px;
+  border: 1px solid #E2E8F0;
+  margin-bottom: 12px;
+}
+
+.fat-yon-toggle button {
+  flex: 1;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #475569;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.fat-yon-toggle button:hover:not(.active) {
+  background: #E2E8F0;
+  color: #0F172A;
+}
+
+.fat-yon-toggle button.active {
+  background: #2563EB;
+  border-color: #1D4ED8;
+  color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+}
+
+/* Form Alanları Gridi */
+.fat-grid {
+  display: flex;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  align-items: flex-end;
+}
+
+.fat-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 150px;
+  gap: 4px;
+}
+
+.fat-field label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fat-field input,
+.fat-field select,
+.fat-entry-row input,
+.fat-entry-row select,
+.fat-list-card input,
+.fat-list-card select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #CBD5E1;
+  border-radius: 5px;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.fat-field input[readonly] {
+  background: #F8FAFC;
+  color: #64748B;
+  cursor: not-allowed;
+}
+
+.fat-field input:focus,
+.fat-field select:focus,
+.fat-entry-row input:focus,
+.fat-entry-row select:focus,
+.fat-list-card input:focus,
+.fat-list-card select:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+/* Alt Başlık */
+.fat-subheader {
+  margin: 12px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Ürün Satırı Ekleme Çubuğu */
+.fat-entry-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: #FAFCFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+}
+
+/* Butonlar */
+.fat-btn-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 5px;
+  border: 1px solid #2563EB;
+  background: #2563EB;
+  color: #FFFFFF !important;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease;
+}
+
+.fat-btn-add:hover {
+  background: #1D4ED8;
+}
+
+.fat-entry-row .fat-btn-add {
+  height: 34px;
+  padding: 0 16px;
+}
+
+.fat-btn-del-sm {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid #FECACA;
+  background: #FEF2F2;
+  color: #DC2626;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fat-btn-del-sm:hover {
+  background: #FEE2E2;
+  border-color: #FCA5A5;
+}
+
+.fat-btn-save {
+  height: 34px;
+  padding: 0 22px;
+  border-radius: 5px;
+  border: 1px solid #2563EB;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fat-btn-save:hover {
+  background: #1D4ED8;
+}
+
+/* Tablo */
+.fat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  margin-bottom: 10px;
+}
+
+.fat-table thead th {
+  background: #F8FAFC;
+  color: #64748B;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 7px 9px;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+  white-space: nowrap;
+}
+
+.fat-table tbody td {
+  padding: 6px 9px;
+  border-bottom: 1px solid #F1F5F9;
+  color: #334155;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.fat-table tbody tr:nth-child(even) {
+  background: #FAFCFF;
+}
+
+.fat-table tbody tr:hover {
+  background: #EEF5FF;
+}
+
+.fat-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.fat-durum-select {
+  height: 28px !important;
+  padding: 0 6px !important;
+  font-size: 11px !important;
+  font-weight: 600;
+  border-radius: 4px;
+  background: #FFFFFF;
+}
+
+/* Toplam & Kaydet Alt Şeridi */
+.fat-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #E2E8F0;
+  flex-wrap: wrap;
+}
+
+.fat-totals {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #64748B;
+  font-variant-numeric: tabular-nums;
+}
+
+.fat-totals strong {
+  color: #0F172A;
+}
+
+.fat-genel-toplam {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.fat-genel-toplam span {
+  color: #2563EB;
+}
+
+/* Yön ve Süre Rozetleri */
+.erp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.erp-badge.blue {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+}
+
+.erp-badge.orange {
+  background: #FFFBEB;
+  color: #B45309;
+  border: 1px solid #FDE68A;
+}
+
 .teklif-sure-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  margin-top: 4px;
-  padding: 3px 8px;
+  gap: 4px;
+  margin-top: 3px;
+  padding: 2px 7px;
   border: 1px solid transparent;
   border-radius: 999px;
-  font-family: var(--font);
-  font-size: .67rem;
-  font-weight: 800;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .teklif-sure-badge.yaklasan {
-  background: var(--warning-bg);
-  border-color: #fde68a;
-  color: var(--warning);
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  color: #B45309;
 }
 
 .teklif-sure-badge.gecmis {
-  background: var(--danger-bg);
-  border-color: #fecaca;
-  color: var(--danger);
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #DC2626;
 }
 
-.fat-container {
-  font-family: var(--font);
-}
-
-.fat-form-card,
-.fat-list-card {
-  border: 1px solid var(--border-soft);
-}
-
-.fat-list-card {
-  overflow: hidden;
-}
-
-.fat-list-card input,
-.fat-list-card select,
-.fat-list-card button {
-  font-family: var(--font);
-}
-
-.fat-list-card input:focus,
-.fat-list-card select:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(35, 103, 209, .10);
-}
-
-.fat-list-card table {
-  border-collapse: collapse;
-}
-
-.fat-list-card thead th {
-  background: var(--surface-soft);
-}
-
-.fat-list-card tbody tr:hover {
-  background: #fafcff;
-}
-
+/* Responsive */
 @media (max-width: 800px) {
+  .fat-container {
+    padding: 10px;
+  }
+  .fat-entry-row > * {
+    flex: 1 1 120px;
+  }
+  .fat-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .fat-btn-save {
+    width: 100%;
+  }
   .teklif-sure-badge {
-    font-size: .64rem;
+    font-size: 9.5px;
   }
 }

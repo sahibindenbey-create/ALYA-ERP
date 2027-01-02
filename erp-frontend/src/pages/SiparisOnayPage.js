@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import axios from "axios";
-import "./FasonSartnamePage.css";
+import "./SiparisOnayPage.css";
 
 const API = "http://localhost:5000/api/siparis-onay";
 const tarih = (d) => (d ? new Date(d).toLocaleDateString("tr-TR") : "—");

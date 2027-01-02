@@ -1,286 +1,489 @@
+/* ==========================================================================
+   ALYA ERP - Stok ve Depo Merkezi (Workcube Standard - TAM)
+   StokPanel.js ve StockOperationsPanel (.stock-ops, .ops-mode) ile %100 uyumlu
+   ========================================================================== */
+
 .stok-page {
-  min-height: 100%;
-  padding: 28px;
-  background: var(--bg-page);
-  color: var(--text-primary);
-  font-family: var(--font);
-}
-.stok-head {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-height: 100%;
+  padding: 12px 14px;
+  background: var(--erp-bg, #F1F5F9);
+  color: #0F172A;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+/* Üst Başlık Şeridi */
+.stok-head {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  align-items: flex-start;
-  margin-bottom: 20px;
+  gap: 14px;
+  flex-wrap: wrap;
 }
+
 .stok-eyebrow {
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #2563EB;
+  text-transform: uppercase;
 }
+
 .stok-head h1 {
-  margin: 5px 0;
-  font-size: 30px;
+  margin: 2px 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.01em;
 }
+
 .stok-head p {
   margin: 0;
-  color: var(--text-secondary);
-}
-.stok-refresh,
-.save-movement {
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: #fff;
-  border-radius: 8px;
-  padding: 10px 16px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.stok-alert {
-  padding: 12px 14px;
-  margin-bottom: 14px;
-  border: 1px solid #f3b5b5;
-  border-radius: 8px;
-  background: #fff2f2;
-  color: #9b2c2c;
-}
-.stok-kpis {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.stok-kpis > div {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--card-radius);
-  padding: 15px 17px;
-  box-shadow: var(--card-shadow);
-}
-.stok-kpis span {
-  display: block;
-  font-size: 10px;
-  color: var(--text-secondary);
-  font-weight: 800;
-  text-transform: uppercase;
-}
-.stok-kpis strong {
-  display: block;
-  margin-top: 6px;
-  font-size: 23px;
-}
-.stok-kpis .warning {
-  border-left: 4px solid var(--warning);
-}
-.stok-tabs {
-  display: flex;
-  gap: 4px;
-  width: max-content;
-  max-width: 100%;
-  overflow: auto;
-  padding: 5px;
-  margin-bottom: 14px;
-  border-radius: 9px;
-  background: var(--sidebar-bg);
-}
-.stok-tabs button {
-  border: 0;
-  border-radius: 7px;
-  padding: 9px 15px;
-  background: transparent;
-  color: var(--sidebar-text);
   font-size: 12px;
-  font-weight: 800;
-  white-space: nowrap;
-  cursor: pointer;
+  color: #64748B;
 }
-.stok-tabs button.active {
-  background: var(--accent);
-  color: #fff;
-}
-.stok-toolbar {
-  display: grid;
-  grid-template-columns: 1fr 260px auto;
-  gap: 9px;
-  align-items: center;
-  margin-bottom: 11px;
-}
-.stok-toolbar input,
-.stok-toolbar select,
-.movement-grid input,
-.movement-grid select {
-  width: 100%;
-  box-sizing: border-box;
-  border: 1px solid #d9dfe7;
-  border-radius: 7px;
-  padding: 10px 11px;
-  background: #fff;
-  color: var(--text-primary);
-  outline: none;
-}
-.stok-record-count {
-  padding: 9px 12px;
-  border-radius: 7px;
-  background: #eaf2ff;
-  color: #265b9e;
-  font-size: 11px;
-  font-weight: 800;
-}
-.stok-table-card {
-  overflow: auto;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
-}
-.stok-table-card table {
-  width: 100%;
-  min-width: 1100px;
-  border-collapse: collapse;
-}
-.stok-table-card th {
-  padding: 10px 11px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-soft);
-  color: #697386;
-  text-align: left;
-  font-size: 10px;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.stok-table-card td {
-  padding: 11px;
-  border-bottom: 1px solid var(--border-soft);
-  font-size: 12px;
-  color: #344054;
-}
-.stok-table-card tr:hover td {
-  background: #f7faff;
-}
-.stok-table-card td small {
-  display: block;
-  margin-top: 3px;
-  color: #7b8799;
-}
-.critical-row td {
-  background: #fffaf3;
-}
-.stock-number {
-  font-weight: 900;
-}
-.stock-badge {
-  display: inline-flex;
-  padding: 4px 7px;
+
+.stok-refresh {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid #CBD5E1;
   border-radius: 5px;
-  font-size: 10px;
-  font-weight: 850;
-}
-.stock-badge.ok {
-  background: var(--success-bg);
-  color: #18704a;
-}
-.stock-badge.danger {
-  background: var(--danger-bg);
-  color: #ab3838;
-}
-.row-action {
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 6px 9px;
-  background: #fff;
-  color: #344054;
-  font-size: 11px;
-  font-weight: 800;
+  background: #FFFFFF;
+  color: #334155;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s ease;
 }
-.stok-empty {
-  padding: 35px;
-  text-align: center;
-  color: var(--text-muted);
+
+.stok-refresh:hover:not(:disabled) {
+  background: #F1F5F9;
+  color: #0F172A;
 }
-.stok-movement {
-  padding: 20px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
-}
-.movement-title {
-  margin-bottom: 17px;
-  font-size: 18px;
-  font-weight: 850;
-}
-.movement-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-.movement-grid label {
-  font-size: 11px;
-  font-weight: 750;
-  color: #526074;
-}
-.movement-grid input,
-.movement-grid select {
-  display: block;
-  margin-top: 6px;
-}
-.movement-grid .wide {
-  grid-column: span 2;
-}
-.save-movement {
-  margin-top: 18px;
-}
+
 .stok-refresh:disabled,
 .save-movement:disabled {
-  opacity: 0.6;
+  opacity: 0.65;
   cursor: not-allowed;
 }
-@media (max-width: 900px) {
-  .stok-kpis {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .stok-toolbar,
-  .movement-grid {
-    grid-template-columns: 1fr;
-  }
-  .movement-grid .wide {
-    grid-column: auto;
-  }
+
+/* Hata / Uyarı Banner */
+.stok-alert {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-left: 3px solid #DC2626;
+  border-radius: 6px;
+  padding: 9px 14px;
+  color: #B91C1C;
+  font-size: 12px;
+  font-weight: 500;
 }
-@media (max-width: 560px) {
-  .stok-page {
-    padding: 16px;
+
+/* Özet KPI Şeridi (4 Kart) */
+.stok-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stok-kpis > div {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stok-kpis > div.warning {
+  border-left: 3px solid #D97706;
+  background: #FFFBEB;
+  border-color: #FDE68A;
+}
+
+.stok-kpis span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.stok-kpis strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.stok-kpis > div.warning strong {
+  color: #B45309;
+}
+
+/* Sekme Çubuğu */
+.stok-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  overflow-x: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.stok-tabs button {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #64748B;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s ease;
+}
+
+.stok-tabs button:hover {
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+.stok-tabs button.active {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #2563EB;
+}
+
+/* Arama ve Filtre Çubuğu */
+.stok-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  flex-wrap: wrap;
+}
+
+.stok-toolbar input,
+.stok-toolbar select {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #CBD5E1;
+  border-radius: 5px;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.stok-toolbar input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.stok-toolbar select {
+  min-width: 200px;
+}
+
+.stok-toolbar input:focus,
+.stok-toolbar select:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.stok-record-count {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748B;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 5px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+/* Tablo Kartı */
+.stok-table-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+}
+
+.stok-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.stok-table-card thead th {
+  background: #F8FAFC;
+  color: #64748B;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-align: left;
+  padding: 7px 9px;
+  border-bottom: 1px solid #E2E8F0;
+  white-space: nowrap;
+}
+
+.stok-table-card tbody td {
+  padding: 6px 9px;
+  border-bottom: 1px solid #F1F5F9;
+  color: #334155;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.stok-table-card tbody td b {
+  display: block;
+  color: #0F172A;
+  font-weight: 600;
+  font-size: 11.5px;
+}
+
+.stok-table-card tbody td small {
+  display: block;
+  color: #64748B;
+  font-size: 10.5px;
+  margin-top: 1px;
+}
+
+.stok-table-card tbody tr:nth-child(even) {
+  background: #FAFCFF;
+}
+
+.stok-table-card tbody tr:hover td {
+  background: #EEF5FF;
+}
+
+.stok-table-card tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.stok-table-card tbody tr.critical-row td {
+  background: #FFFBEB;
+}
+
+.stok-table-card tbody tr.critical-row:hover td {
+  background: #FEF3C7;
+}
+
+.stok-table-card .stock-number {
+  font-weight: 700;
+  color: #0F172A;
+}
+
+/* Durum Rozetleri */
+.stock-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.stock-badge.ok {
+  background: #DCFCE7;
+  color: #166534;
+  border: 1px solid #BBF7D0;
+}
+
+.stock-badge.danger {
+  background: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+
+/* Satır İşlem Butonu */
+.row-action {
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid #CBD5E1;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s ease;
+}
+
+.row-action:hover {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+  color: #1D4ED8;
+}
+
+.stok-empty {
+  padding: 24px 14px;
+  text-align: center;
+  color: #64748B;
+  font-size: 12px;
+}
+
+/* Hareket / Rezervasyon Formu */
+.stok-movement {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.movement-title {
+  padding: 10px 16px;
+  background: #FAFCFF;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.movement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 14px;
+  padding: 14px 16px;
+}
+
+.movement-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.movement-grid label.wide {
+  grid-column: 1 / -1;
+}
+
+.movement-grid input,
+.movement-grid select {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #CBD5E1;
+  border-radius: 5px;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.movement-grid input:focus,
+.movement-grid select:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.save-movement {
+  margin: 0 16px 14px;
+  height: 32px;
+  padding: 0 18px;
+  background: #2563EB;
+  border: 1px solid #2563EB;
+  color: #FFFFFF;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.save-movement:hover:not(:disabled) {
+  background: #1D4ED8;
+}
+
+/* Transfer / Sayım Alt Modülü (StockOperationsPanel) */
+.stock-ops {
+  display: grid;
+  gap: 10px;
+}
+
+.ops-mode {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ops-mode button {
+  height: 30px;
+  border: 1px solid #CBD5E1;
+  border-radius: 5px;
+  padding: 0 12px;
+  background: #FFFFFF;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.ops-mode button:hover {
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+.ops-mode button.active {
+  border-color: #BFDBFE;
+  background: #EFF6FF;
+  color: #2563EB;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .stok-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .stok-head {
-    flex-direction: column;
-  }
-  .stok-head h1 {
-    font-size: 25px;
+  .movement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.stock-ops {
-  display: grid;
-  gap: 14px;
-}
-.ops-mode {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.ops-mode button {
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 8px 12px;
-  background: #fff;
-  color: #526074;
-  font-size: 11px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.ops-mode button.active {
-  border-color: var(--accent);
-  background: var(--accent-light);
-  color: var(--accent);
+@media (max-width: 640px) {
+  .stok-kpis,
+  .movement-grid {
+    grid-template-columns: 1fr;
+  }
+  .stok-record-count {
+    margin-left: 0;
+  }
+  .stok-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

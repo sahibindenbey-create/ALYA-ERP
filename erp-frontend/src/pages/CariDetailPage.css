@@ -1,1 +1,459 @@
-.cd-page{display:flex;flex-direction:column;gap:14px}.cd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.cd-head span{font-size:.68rem;font-weight:850;color:#2563eb;letter-spacing:.08em}.cd-head h1{margin:5px 0;font-size:1.5rem}.cd-head p{margin:0;color:var(--text-secondary)}.cd-head>div:last-child{display:flex;gap:8px}.cd-head button,.cd-tabs button{border:1px solid var(--border);background:#fff;font-weight:750;cursor:pointer}.cd-head button{height:37px;border-radius:7px;padding:0 14px}.cd-head button.primary{background:#2563eb;border-color:#2563eb;color:#fff}.cd-tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow:auto}.cd-tabs button{padding:12px 17px;border-width:0 0 3px;color:var(--text-secondary);white-space:nowrap}.cd-tabs button.active{color:#2563eb;border-bottom-color:#2563eb}.cd-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cd-summary>div{background:#fff;border:2px solid;border-radius:14px;padding:18px}.cd-summary span{display:block;color:var(--text-secondary);font-weight:750;margin-bottom:9px}.cd-summary strong{font-size:1.55rem}.cd-summary .debit{border-color:#16a34a}.cd-summary .debit strong{color:#16a34a}.cd-summary .credit{border-color:#ef4444}.cd-summary .credit strong{color:#ef4444}.cd-summary .balance{border-color:#3b82f6}.cd-summary .balance strong{color:#2563eb}.cd-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;box-shadow:var(--card-shadow)}.cd-card h2{margin:0 0 13px;font-size:.95rem}.cd-title{display:flex;justify-content:space-between;align-items:center;gap:12px}.cd-title h2{margin:0}.cd-title small{color:var(--text-secondary)}.cd-actions{display:flex;align-items:center;gap:8px}.cd-actions input{height:35px;width:240px;border:1px solid var(--border);border-radius:7px;padding:0 10px}.cd-table{margin-top:14px;overflow:auto;border:1px solid var(--border-soft);border-radius:8px;max-height:60vh}.cd-table table{width:100%;min-width:1750px;border-collapse:collapse;font-size:.76rem}.cd-table th{position:sticky;top:0;z-index:1;padding:9px;background:#f1f5f9;text-align:left;border-bottom:1px solid var(--border);font-size:.65rem;white-space:nowrap}.cd-table td{padding:9px;border-bottom:1px solid var(--border-soft);white-space:nowrap}.cd-table td:nth-child(5){max-width:310px;white-space:normal}.cd-table .amount{text-align:right;font-variant-numeric:tabular-nums}.debit-text{color:#16a34a;font-weight:750}.credit-text{color:#ef4444;font-weight:750}.cd-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}.cd-field{display:grid;grid-template-columns:145px 1fr;gap:10px;min-height:38px;padding:9px 0;border-bottom:1px dotted var(--border)}.cd-field span{font-size:.75rem;font-weight:750;color:var(--text-secondary)}.cd-field strong{font-size:.8rem;text-align:right;overflow-wrap:anywhere}.cd-addresses{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}.cd-addresses article,.cd-banks article{background:#f8fafc;border:1px solid #dbe5f1;border-radius:9px;padding:15px;min-height:160px}.cd-addresses article>span{font-size:.67rem;color:#2563eb;font-weight:800;text-transform:uppercase}.cd-addresses h3,.cd-banks h3{margin:8px 0;font-size:.9rem}.cd-addresses p{min-height:42px;margin:8px 0;line-height:1.45}.cd-addresses strong,.cd-addresses small{display:block;margin-top:8px;color:var(--text-secondary)}.cd-banks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.cd-notes p{padding:12px;background:#f8fafc;border-left:3px solid #2563eb}.empty{padding:28px!important;text-align:center;color:var(--text-secondary)}.cd-state{padding:40px;text-align:center;background:#fff;border:1px solid var(--border);border-radius:10px}.cd-state.error{color:var(--danger)}@media(max-width:1000px){.cd-info-grid{grid-template-columns:1fr}.cd-summary{grid-template-columns:1fr}.cd-title,.cd-head{flex-direction:column}.cd-actions{width:100%}.cd-actions input{flex:1}}@media(max-width:600px){.cd-field{grid-template-columns:1fr}.cd-field strong{text-align:left}.cd-actions{flex-direction:column;align-items:stretch}}
+/* ==========================================================================
+   ALYA ERP - Cari Detay Sayfası (Onaylanan Workcube Standardı)
+   Eşit kart yüksekliği, cetvel gibi hizalı satır çizgileri, tek satır ünvan
+   ========================================================================== */
+
+.cd-page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  color: #0F172A;
+  font-family: inherit;
+}
+
+/* Yükleniyor / Hata */
+.cd-state {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  padding: 28px 18px;
+  text-align: center;
+  color: #64748B;
+  font-size: 13px;
+}
+
+.cd-state.error {
+  border-color: #FECACA;
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+/* Üst Başlık Şeridi */
+.cd-head {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cd-head span {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #2563EB;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cd-head h1 {
+  margin: 2px 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+}
+
+.cd-head p {
+  margin: 0;
+  font-size: 12px;
+  color: #64748B;
+}
+
+.cd-head p b {
+  color: #334155;
+  font-weight: 600;
+}
+
+.cd-head > div:last-child {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cd-head button {
+  height: 30px;
+  border-radius: 5px;
+  padding: 0 12px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s ease;
+}
+
+.cd-head button:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
+.cd-head button.primary {
+  background: #2563EB !important;
+  border-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+.cd-head button.primary:hover {
+  background: #1D4ED8 !important;
+}
+
+/* Sekmeler */
+.cd-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px 6px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  overflow: auto;
+}
+
+.cd-tabs button {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid transparent !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  color: #64748B !important;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.cd-tabs button:hover {
+  background: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+.cd-tabs button.active {
+  background: #EFF6FF !important;
+  border-color: #BFDBFE !important;
+  color: #2563EB !important;
+}
+
+/* Özet Kartları (Borç / Alacak / Bakiye) */
+.cd-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cd-summary > div {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-left-width: 3px;
+  border-radius: 7px;
+  padding: 10px 14px;
+}
+
+.cd-summary span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748B;
+  margin-bottom: 3px;
+}
+
+.cd-summary strong {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-summary .debit { border-left-color: #16A34A; }
+.cd-summary .debit strong { color: #16A34A; }
+.cd-summary .credit { border-left-color: #DC2626; }
+.cd-summary .credit strong { color: #DC2626; }
+.cd-summary .balance { border-left-color: #2563EB; }
+.cd-summary .balance strong { color: #0F172A; }
+
+/* Ortak Kart */
+.cd-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cd-card > h2 {
+  margin: 0;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0F172A;
+  background: #FAFCFF;
+  border-bottom: 1px solid #E2E8F0;
+  line-height: 1.3;
+}
+
+/* Bilgiler Sekmesi (3'lü Eşit Yükseklikte, Cetvel Hizalı Grid) */
+.cd-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch; /* 3 kartın alt ve üst kenarları eşit */
+}
+
+.cd-field {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 10px;
+  height: 36px;           /* Tüm satırlar birebir aynı yükseklikte */
+  min-height: 36px;
+  padding: 0 14px;
+  border-bottom: 1px solid #F1F5F9;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.cd-field:last-child {
+  border-bottom: none;
+}
+
+.cd-field span {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #64748B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cd-field strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0F172A;
+  text-align: right;
+  white-space: nowrap;    /* Uzun ünvan 2. satıra sarmaz, çizgiler kaymaz */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Hesap Dökümü Üst Araç Çubuğu */
+.cd-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  background: #FAFCFF;
+  border-bottom: 1px solid #E2E8F0;
+  flex-wrap: wrap;
+}
+
+.cd-title h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.cd-title small {
+  font-size: 11px;
+  color: #64748B;
+}
+
+.cd-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cd-actions input {
+  height: 28px;
+  width: 220px;
+  border: 1px solid #CBD5E1;
+  border-radius: 5px;
+  padding: 0 9px;
+  font-size: 12px;
+  background: #FFFFFF;
+  outline: none;
+}
+
+.cd-actions input:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+/* Hesap Hareketleri Tablosu */
+.cd-table {
+  overflow: auto;
+  max-height: 62vh;
+  width: 100%;
+}
+
+.cd-table table {
+  width: 100%;
+  min-width: 1650px;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  border: none;
+}
+
+.cd-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 7px 9px;
+  background: #F8FAFC;
+  text-align: left;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748B;
+  white-space: nowrap;
+}
+
+.cd-table td {
+  padding: 6px 9px;
+  border-bottom: 1px solid #F1F5F9;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.cd-table tbody tr:nth-child(even) {
+  background: #FAFCFF;
+}
+
+.cd-table tbody tr:hover {
+  background: #EEF5FF;
+}
+
+.cd-table td:nth-child(5) {
+  max-width: 310px;
+  white-space: normal;
+}
+
+.cd-table .amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.debit-text { color: #16A34A; font-weight: 600; }
+.credit-text { color: #DC2626; font-weight: 600; }
+
+/* Adresler & Bankalar */
+.cd-addresses,
+.cd-banks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.cd-addresses article,
+.cd-banks article {
+  background: #FAFCFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  padding: 12px;
+  min-height: 140px;
+}
+
+.cd-addresses article > span {
+  font-size: 10.5px;
+  color: #2563EB;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.cd-addresses h3,
+.cd-banks h3 {
+  margin: 6px 0;
+  font-size: 13px;
+  color: #0F172A;
+}
+
+.cd-addresses p {
+  min-height: 38px;
+  margin: 6px 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #334155;
+}
+
+.cd-addresses strong,
+.cd-addresses small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: #64748B;
+}
+
+.cd-banks article .cd-field {
+  padding: 0;
+  height: 30px;
+  min-height: 30px;
+}
+
+/* Notlar */
+.cd-notes {
+  padding: 12px 14px;
+}
+
+.cd-notes p {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-left: 3px solid #2563EB;
+  border-radius: 5px;
+  font-size: 12px;
+  color: #334155;
+}
+
+.empty {
+  padding: 24px !important;
+  text-align: center;
+  color: #64748B;
+  font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .cd-info-grid,
+  .cd-summary {
+    grid-template-columns: 1fr;
+  }
+  .cd-title,
+  .cd-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cd-actions {
+    width: 100%;
+  }
+  .cd-actions input {
+    flex: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .cd-field {
+    grid-template-columns: 1fr;
+    height: auto;
+    padding: 8px 14px;
+  }
+  .cd-field strong {
+    text-align: left;
+    white-space: normal;
+  }
+  .cd-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

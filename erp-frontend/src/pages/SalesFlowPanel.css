@@ -1,160 +1,389 @@
+/* ==========================================================================
+   ALYA ERP - Satış Operasyon Merkezi (Workcube Standard - TAM)
+   SalesFlowPanel.js ile %100 uyumlu, sıfır işlev/veri değişikliği
+   ========================================================================== */
+
 .sf-page {
-  padding: 24px;
-  background: #f3f6fa;
-  min-height: 100vh;
-  color: #172033;
-}
-.sf-page header {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-height: 100%;
+  padding: 12px 14px;
+  background: var(--erp-bg, #F1F5F9);
+  color: #0F172A;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+/* Üst Başlık Şeridi (Kurumsal Beyaz Kart) */
+.sf-page header {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  align-items: flex-start;
-  background: linear-gradient(120deg, #172554, #1d4ed8);
-  color: #fff;
-  padding: 24px;
-  border-radius: 16px;
+  gap: 14px;
+  flex-wrap: wrap;
 }
+
+.sf-page header small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #2563EB;
+  text-transform: uppercase;
+}
+
 .sf-page h2 {
-  margin: 4px 0 6px;
+  margin: 2px 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.01em;
 }
+
 .sf-page header p {
   margin: 0;
-  color: #dbeafe;
+  font-size: 12px;
+  color: #64748B;
 }
-.sf-page header button,
-.sf-order footer button {
-  border: 0;
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-weight: 700;
+
+.sf-page header button {
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid #CBD5E1;
+  border-radius: 5px;
+  background: #FFFFFF;
+  color: #334155;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s ease;
 }
+
+.sf-page header button:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
+/* Hata Banner */
+.sf-error {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-left: 3px solid #DC2626;
+  color: #B91C1C;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* KPI Kartları (3'lü) */
 .sf-kpis {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin: 16px 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
-.sf-kpis article,
-.sf-toolbar,
-.sf-order {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 16px;
+
+.sf-kpis article {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
+
 .sf-kpis span {
   display: block;
-  color: #64748b;
-  font-size: 12px;
+  color: #64748B;
+  font-size: 11px;
+  font-weight: 600;
 }
+
 .sf-kpis b {
-  font-size: 24px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
 }
+
+/* Çıkış Deposu Araç Çubuğu */
 .sf-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
-}
-.sf-toolbar input {
-  margin-left: 8px;
-  padding: 8px;
-  border: 1px solid #cbd5e1;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
   border-radius: 7px;
+  flex-wrap: wrap;
 }
+
+.sf-toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.sf-toolbar select,
+.sf-toolbar input {
+  height: 32px;
+  min-width: 230px;
+  padding: 0 10px;
+  border: 1px solid #CBD5E1;
+  border-radius: 5px;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+}
+
+.sf-toolbar select:focus,
+.sf-toolbar input:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.sf-toolbar select:disabled {
+  background: #F8FAFC;
+  color: #94A3B8;
+  cursor: not-allowed;
+}
+
 .sf-toolbar span {
-  color: #64748b;
-  font-size: 13px;
+  color: #64748B;
+  font-size: 11.5px;
 }
+
+/* Sipariş Kartları Listesi */
 .sf-list {
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
-.sf-order-head,
-.sf-meta,
-.sf-order footer {
+
+.sf-order {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  padding: 12px 14px;
+  transition: border-color 0.12s ease;
+}
+
+.sf-order:hover {
+  border-color: #CBD5E1;
+}
+
+.sf-order-head {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 12px;
+  flex-wrap: wrap;
 }
-.sf-order-head strong,
+
+.sf-order-head strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
+}
+
 .sf-order-head span {
   display: block;
+  color: #64748B;
+  font-size: 12px;
+  margin-top: 2px;
 }
-.sf-order-head span {
-  color: #64748b;
-  margin-top: 3px;
+
+/* Durum Rozetleri */
+.sf-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
 }
+
 .sf-badges i {
   font-style: normal;
-  background: #dbeafe;
-  color: #1d4ed8;
-  border-radius: 99px;
-  padding: 6px 9px;
-  font-size: 11px;
-  margin-left: 6px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1D4ED8;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
 }
+
+/* İlerleme Çubuğu */
 .sf-progress {
-  height: 7px;
-  background: #e2e8f0;
-  border-radius: 9px;
-  margin: 14px 0;
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 99px;
+  margin: 10px 0;
   overflow: hidden;
 }
+
 .sf-progress span {
   display: block;
   height: 100%;
-  background: #16a34a;
+  background: #16A34A;
+  border-radius: 99px;
+  transition: width 0.25s ease;
 }
+
+/* Özet Metrik Şeridi */
 .sf-meta {
+  display: flex;
   flex-wrap: wrap;
-  font-size: 13px;
-  margin-bottom: 12px;
+  gap: 8px 18px;
+  font-size: 12px;
+  color: #64748B;
+  padding: 7px 10px;
+  background: #F8FAFC;
+  border: 1px solid #F1F5F9;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
 }
+
+.sf-meta b {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+/* Ürün Satırları Detay (Details / Summary) */
+.sf-order details {
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.sf-order summary {
+  padding: 7px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #334155;
+  background: #FAFCFF;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sf-order summary:hover {
+  background: #F1F5F9;
+}
+
 .sf-order table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 8px;
+  font-size: 11.5px;
 }
-.sf-order th,
-.sf-order td {
+
+.sf-order thead th {
   text-align: left;
-  padding: 8px;
-  border-bottom: 1px solid #eef2f7;
+  padding: 6px 10px;
+  background: #F8FAFC;
+  color: #64748B;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+  white-space: nowrap;
 }
+
+.sf-order tbody td {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid #F1F5F9;
+  color: #334155;
+  font-variant-numeric: tabular-nums;
+}
+
+.sf-order tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sf-order tbody tr:hover td {
+  background: #EEF5FF;
+}
+
+/* Aksiyon Butonları (Rezerve / İrsaliye / Fatura) */
 .sf-order footer {
+  display: flex;
   justify-content: flex-end;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #F1F5F9;
+  flex-wrap: wrap;
 }
+
 .sf-order footer button {
-  background: #e2e8f0;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 5px;
+  background: #FFFFFF;
+  color: #334155;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s ease;
 }
+
+.sf-order footer button:hover:not(:disabled) {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
 .sf-order footer .primary {
-  background: #1d4ed8;
-  color: #fff;
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
 }
+
+.sf-order footer .primary:hover:not(:disabled) {
+  background: #1D4ED8;
+}
+
 .sf-order footer button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
-.sf-error {
-  background: #fee2e2;
-  color: #991b1b;
-  padding: 12px;
-  border-radius: 9px;
-  margin: 12px 0;
-}
+
+/* Boş Durum */
 .sf-empty {
   text-align: center;
-  padding: 40px;
-  color: #64748b;
-  background: #fff;
-  border-radius: 12px;
+  padding: 32px 16px;
+  color: #64748B;
+  font-size: 12.5px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
 }
+
+/* Responsive */
 @media (max-width: 760px) {
   .sf-page {
-    padding: 12px;
+    padding: 10px;
   }
   .sf-kpis {
     grid-template-columns: 1fr;
@@ -162,10 +391,16 @@
   .sf-toolbar,
   .sf-page header {
     flex-direction: column;
+    align-items: flex-start;
+  }
+  .sf-toolbar label,
+  .sf-toolbar select {
+    width: 100%;
   }
   .sf-meta {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
   }
   .sf-order footer button {
     flex: 1;
