@@ -10,6 +10,7 @@ import "./pages/DashboardCompact.css";
 import "./list-density-fixes.css";
 import "./buttons.css";
 import "./screens.css";
+import "./modern-screens.css";
 import "./apiBase";
 import "./tableSortEnhancer";
 import "./entityDetailEnhancer";
